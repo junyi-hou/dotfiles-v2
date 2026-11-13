@@ -453,7 +453,12 @@ region instead of inserting it directly."
 
 (use-package omnigent
   :ensure (:host github :repo "junyi-hou/emacs-omnigent")
-  :custom (omnigent-side-window-width 0.2)
+  :custom
+  (omnigent-side-window-width 0.2)
+  (omnigent-completion-frontend 'corfu)
+  (omnigent-session-default-agent "codex-native-ui")
+  (omnigent-session-default-model "gpt-6.2-sol")
+  (omnigent-session-default-reasoning-effort "low")
   :hook
   (omnigent-ui-sessions-mode
    . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-ui-sessions-mode 'motion)))
@@ -461,21 +466,31 @@ region instead of inserting it directly."
    . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-ui-workspace-mode 'motion)))
   :evil-bind
   ((:maps omnigent-ui-sessions-mode-map :states motion)
+   ("C" . #'omnigent-ui-create-project)
    ("c" . #'omnigent-sessions-create)
-   ("a" . #'omnigent-ui-archive)
-   ("d" . #'omnigent-ui-delete)
+   ("a" . #'omnigent-ui-archive-at-point)
+   ("d" . #'omnigent-ui-delete-at-point)
    ("RET" . #'omnigent-ui-sessions-open)
    ("r" . #'omnigent-ui-refresh)
    ("SPC r" . #'omnigent-ui-refresh)
+   ("f" . #'omnigent-ui-find-project)
+   ("m" . #'omnigent-ui-move-session)
+   ("zc" . #'omnigent-ui-toggle-project)
+   ("zo" . #'omnigent-ui-toggle-project)
+   ("+" . #'omnigent-ui-increase-session-limit)
+   ("-" . #'omnigent-ui-decrease-session-limit)
+
    (:maps omnigent-ui-workspace-mode-map :states motion)
    ("r" . #'omnigent-ui-workspace-refresh)
    ("SPC r" . #'omnigent-ui-workspace-refresh)
    ("RET" . #'omnigent-ui-workspace-diff)
    ("M-RET" . #'omnigent-ui-workspace-visit-file)
    ("SPC g" . #'omnigent-ui-workspace-magit-status)
+
    (:maps omnigent-conversation-mode-map :states (normal insert))
    ("M-RET" . #'omnigent-conversation-send)
    ("C-c C-c" . #'omnigent-conversation-interrupt)
+
    (:maps omnigent-conversation-mode-map :states (normal))
    ;; ("SPC s" . #'omnigent-conversation-side-chat)
    ("SPC c" . #'omnigent-sessions-create)
@@ -486,7 +501,10 @@ region instead of inserting it directly."
    ("SPC a" . #'omnigent-conversation-archive)
 
    ("zc" . #'omnigent-conversation-close-block)
-   ("zo" . #'omnigent-conversation-open-block)))
+   ("zo" . #'omnigent-conversation-open-block)
+
+   (:maps (visual normal))
+   ("SPC a s" . #'omnigent-attach-file-to-session)))
 
 (provide 'gatsby-ai)
 ;;; gatsby-ai.el ends here
