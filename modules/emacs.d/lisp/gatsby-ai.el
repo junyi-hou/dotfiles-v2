@@ -14,11 +14,17 @@
   (omnigent-session-default-agent "codex-native-ui")
   (omnigent-session-default-model "gpt-6.2-sol")
   (omnigent-session-default-reasoning-effort "low")
+  (omnigent-side-chat-display-action
+   '(display-buffer-in-side-window (side . right) (window-width . 0.2)))
   :hook
   (omnigent-ui-sessions-mode
    . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-ui-sessions-mode 'motion)))
   (omnigent-ui-workspace-mode
    . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-ui-workspace-mode 'motion)))
+  :config
+  (defun gatsby>omnigent-prepare-current-change ()
+    "Generate a commit message of the changes made in the current omnigent session."
+    (message "unimplemented"))
   :evil-bind
   ((:maps omnigent-ui-sessions-mode-map :states motion)
    ("C" . #'omnigent-ui-create-project)
@@ -46,22 +52,24 @@
    ("M-RET" . #'omnigent-conversation-send)
    ("C-c C-c" . #'omnigent-conversation-interrupt)
 
-   (:maps omnigent-conversation-mode-map :states (normal))
-   ;; ("SPC s" . #'omnigent-conversation-side-chat)
+   (:maps omnigent-conversation-mode-map :states normal)
+   ("SPC s" . #'omnigent-conversation-side-chat)
    ("SPC c" . #'omnigent-sessions-create)
    ("SPC r" . #'omnigent-conversation-reconnect)
    ("SPC f" . #'omnigent-conversation-fork)
    ("SPC m" . #'omnigent-conversation-set-model)
    ("SPC t" . #'omnigent-conversation-set-effort)
    ("SPC a" . #'omnigent-conversation-archive)
+   ("SPC g" . #'gatsby>omnigent-prepare-current-change)
+   ("SPC u" . #'omnigent-ui-generate-session-title)
 
    ("zc" . #'omnigent-conversation-close-block)
    ("zo" . #'omnigent-conversation-open-block)
 
-   (:maps normal)
-   ("SPC a a" . #'omnigent-start-server)
+   (:maps (visual normal motion))
+   ("SPC a C" . #'omnigent-start-server)
    ("SPC a c" . #'omnigent-connect)
-   (:maps (visual normal))
+   ("SPC a a" . #'omnigent-sessions-create-from-file)
    ("SPC a s" . #'omnigent-attach-file-to-session)))
 
 (provide 'gatsby-ai)
