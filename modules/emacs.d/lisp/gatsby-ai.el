@@ -22,9 +22,28 @@
   (omnigent-ui-workspace-mode
    . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-ui-workspace-mode 'motion)))
   :config
-  (defun gatsby>omnigent-prepare-current-change ()
-    "Generate a commit message of the changes made in the current omnigent session."
-    (message "unimplemented"))
+  (gatsby>defcommand gatsby>omnigent-prepare-current-change ()
+    "Open a Magit commit editor with a draft for the current Omnigent session."
+    (require 'magit)
+    (pcase-let* ((`(,id . ,title) (omnigent-ui--action-target))
+                 (directory
+                  (file-name-as-directory (omnigent-ui--workspace-filename id ""))))
+      (message "Generating commit message...")
+      (omnigent-side-chat-ask
+       id
+       "Stage all changes you made and have not committed yet in this session, use commit-message skill to generate a commit message. Do not use tools or create a commit and return just the commit message."
+       (lambda (status response)
+         (if (omnigent-transport-success-p status)
+             (let ((commit-message (string-trim response)))
+               (if (string-empty-p commit-message)
+                   (message "The side chat returned an empty commit message")
+                 (let ((default-directory directory))
+                   (if (and (magit-anything-staged-p)
+                            (magit-git-success "commit" "--dry-run"))
+                       (magit-commit-create (list "--edit" "-m" commit-message))
+                     (message "Stage the changes and resolve any conflicts before committing")))))
+           (omnigent-ui--action-result
+            "Generate commit message for" title status response))))))
   :evil-bind
   ((:maps omnigent-ui-sessions-mode-map :states motion)
    ("C" . #'omnigent-ui-create-project)
