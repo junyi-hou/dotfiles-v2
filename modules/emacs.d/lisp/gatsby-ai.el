@@ -10,8 +10,10 @@
   :ensure (:host github :repo "junyi-hou/emacs-omnigent")
   :custom
   (omnigent-side-window-width 0.2)
+  (omnigent-transport-session-limit 100)
   (omnigent-completion-frontend 'corfu)
   (omnigent-session-default-agent "codex-native-ui")
+  (omnigent-session-agent-overrides '(("polly" (harness_override . "codex"))))
   (omnigent-session-default-model "gpt-6.2-sol")
   (omnigent-session-default-reasoning-effort "low")
   (omnigent-side-chat-display-action
@@ -41,7 +43,8 @@
                    (if (and (magit-anything-staged-p)
                             (magit-git-success "commit" "--dry-run"))
                        (magit-commit-create (list "--edit" "-m" commit-message))
-                     (message "Stage the changes and resolve any conflicts before committing")))))
+                     (message
+                      "Stage the changes and resolve any conflicts before committing")))))
            (omnigent-ui--action-result
             "Generate commit message for" title status response))))))
   :evil-bind
@@ -65,7 +68,7 @@
    ("SPC r" . #'omnigent-ui-workspace-refresh)
    ("RET" . #'omnigent-ui-workspace-diff)
    ("M-RET" . #'omnigent-ui-workspace-visit-file)
-   ("SPC g" . #'omnigent-ui-workspace-magit-status)
+   ("SPC g g" . #'omnigent-ui-workspace-magit-status)
 
    (:maps omnigent-conversation-mode-map :states (normal insert))
    ("M-RET" . #'omnigent-conversation-send)
@@ -79,7 +82,8 @@
    ("SPC m" . #'omnigent-conversation-set-model)
    ("SPC t" . #'omnigent-conversation-set-effort)
    ("SPC a" . #'omnigent-conversation-archive)
-   ("SPC g" . #'gatsby>omnigent-prepare-current-change)
+   ("SPC g c" . #'gatsby>omnigent-prepare-current-change)
+   ("SPC g g" . #'magit-status)
    ("SPC u" . #'omnigent-ui-generate-session-title)
 
    ("zc" . #'omnigent-conversation-close-block)
