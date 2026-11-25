@@ -147,7 +147,20 @@ Otherwise call `newline' as default."
                    (concat "\033P@kitty-cmd" (json-encode kitty-cmd) "\033\\")))
                (send-string-to-terminal raw-string)))))))))
 
-  (advice-add 'windmove-do-window-select :around #'gatsby>>windmove-aerospace-fallback))
+  (advice-add 'windmove-do-window-select :around #'gatsby>>windmove-aerospace-fallback)
+
+  (defun gatsby>suppress-kill-window-error-message (fn &optional win)
+    "Do not show \"Attempt to delete main window\" for `kill-buffer-and-window'"
+    (condition-case err
+        (funcall fn win)
+      (error
+       (let ((error-msg (error-message-string err)))
+         (unless (or (string-prefix-p "Attempt to delete main window" error-msg)
+                     (string-prefix-p
+                      "Attempt to delete minibuffer or sole ordinary window" error-msg))
+           (signal (car err) (cdr err)))))))
+
+  (advice-add #'delete-window :around #'gatsby>suppress-kill-window-error-message))
 
 (gatsby>use-internal-package server
   :hook (elpaca-after-init . gatsby>>start-server)
