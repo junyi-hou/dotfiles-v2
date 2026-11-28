@@ -5,6 +5,7 @@
 ;;; Code:
 
 (require 'gatsby--utility)
+(require 'seq)
 
 (use-package omnigent
   :ensure (:host github :repo "junyi-hou/emacs-omnigent")
@@ -23,57 +24,60 @@
   (omnigent-session-mode
    . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-session-mode 'motion)))
   :config
-  (defun gatsby>>omnigent-ask-for-commit-message (id question callback)
-    "Ask a private side chat for a commit message and wait for it to go idle."
-    (omnigent-sessions-side-chat
-     id
-     (lambda (status body)
-       (if (omnigent-transport-success-p status)
-           (let ((start-stream
-                  (symbol-function 'omnigent-transport-start-session-stream)))
-             ;; A response can finish while the agent is still working.
-             (cl-letf (((symbol-function 'omnigent-transport-start-session-stream)
-                        (lambda (session-id on-event &rest args)
-                          (apply start-stream
-                                 session-id
-                                 (lambda (name data)
-                                   (unless (equal name "response.completed")
-                                     (funcall on-event name data)))
-                                 args))))
-               (omnigent--side-chat-ask (alist-get 'id body) question callback nil)))
-         (funcall callback status body)))))
 
   (gatsby>defcommand gatsby>omnigent-prepare-current-change ()
     "Open a Magit commit editor with a draft for the current Omnigent session."
     (require 'magit)
-    (pcase-let* ((`(,id . ,title) (omnigent--action-target))
-                 (directory
-                  (or (omnigent-conversation--default-directory id t)
-                      (user-error "No workspace directory for this session"))))
-      (message "Generating commit message...")
-      (gatsby>>omnigent-ask-for-commit-message
-       id
-       "Stage all changes you made and have not committed yet in this session, use commit-message skill to generate a commit message. Do not use tools or create a commit and return just the commit message."
-       (lambda (status response)
-         (if (omnigent-transport-success-p status)
-             (let ((commit-message (string-trim response)))
-               (if (string-empty-p commit-message)
-                   (message "The side chat returned an empty commit message")
-                 (let ((default-directory directory))
-                   (if (and (magit-anything-staged-p)
-                            (magit-git-success "commit" "--dry-run"))
-                       (magit-commit-create (list "--edit" "-m" commit-message))
-                     (message
-                      "Stage the changes and resolve any conflicts before committing")))))
-           (omnigent--action-result
-            "Generate commit message for" title status response))))))
+    (pcase-let ((`(,id . ,title) (omnigent--action-target)))
+      (gatsby>>omnigent-open-commit-draft
+       id title
+       (or (omnigent-conversation--default-directory id t)
+           (user-error "No workspace directory for this session")))))
+
+  (defun gatsby>magit-commit-from-omnigent (args)
+    "Select an Omnigent session and open a commit draft with Magit ARGS."
+    (interactive (list (magit-commit-arguments)))
+    (require 'omnigent)
+    (let* ((directory (or (magit-toplevel) (user-error "No Git worktree here")))
+           (choices
+            (thread-last (omnigent-sessions-visible)
+              (seq-filter
+               (lambda (session)
+                 (let ((workspace
+                        (omnigent-conversation--default-directory
+                         (alist-get 'id session) t)))
+                   (and workspace
+                        (not (equal (alist-get 'permission_level session) 1))
+                        (file-equal-p workspace directory)))))
+              (mapcar
+               (lambda (session)
+                 (cons (format "%s [%s]"
+                               (or (alist-get 'title session) "Untitled")
+                               (alist-get 'id session))
+                       session))))))
+      (unless choices
+        (user-error "No Omnigent sessions for this worktree"))
+      (let ((session
+             (cdr
+              (assoc (completing-read "Omnigent session: " choices nil t) choices))))
+        (gatsby>>omnigent-open-commit-draft
+         (alist-get 'id session)
+         (or (alist-get 'title session) "Untitled")
+         directory
+         args))))
+
+  (with-eval-after-load 'magit-commit
+    (transient-append-suffix
+     'magit-commit 'magit-commit-create
+     '("g" "Draft with Omnigent" gatsby>magit-commit-from-omnigent)))
+
   :evil-bind
   ((:maps omnigent-session-mode-map :states motion)
    ("C" . #'omnigent-session-create-project)
    ("c" . #'omnigent-sessions-create)
    ("a" . #'omnigent-session-archive-at-point)
-   ("k" . #'omnigent-session-delete-at-point)
-   ("d" . #'omnigent-workspace-diff)
+   ("d" . #'omnigent-session-delete-at-point)
+   ("M-RET" . #'omnigent-workspace-diff)
    ("RET" . #'omnigent-session-open-at-point)
    ("r" . #'omnigent-session-refresh)
    ("SPC r" . #'omnigent-session-refresh)
@@ -96,7 +100,6 @@
    ("SPC m" . #'omnigent-conversation-set-model)
    ("SPC t" . #'omnigent-conversation-set-effort)
    ("SPC a" . #'omnigent-conversation-archive)
-   ("SPC g c" . #'gatsby>omnigent-prepare-current-change)
    ("SPC g g" . #'magit-status)
    ("SPC u" . #'omnigent-generate-session-title)
 
