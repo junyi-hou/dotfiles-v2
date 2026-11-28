@@ -143,6 +143,7 @@
    ("SPC a" . #'omnigent-conversation-archive)
    ("SPC g g" . #'magit-status)
    ("SPC u" . #'omnigent-generate-session-title)
+   ("SPC q" . #'kill-buffer-and-window)
 
    ("zc" . #'omnigent-conversation-close-block)
    ("zo" . #'omnigent-conversation-open-block)
