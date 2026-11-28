@@ -23,6 +23,26 @@
   (omnigent-session-mode
    . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-session-mode 'motion)))
   :config
+  (defun gatsby>>omnigent-ask-for-commit-message (id question callback)
+    "Ask a private side chat for a commit message and wait for it to go idle."
+    (omnigent-sessions-side-chat
+     id
+     (lambda (status body)
+       (if (omnigent-transport-success-p status)
+           (let ((start-stream
+                  (symbol-function 'omnigent-transport-start-session-stream)))
+             ;; A response can finish while the agent is still working.
+             (cl-letf (((symbol-function 'omnigent-transport-start-session-stream)
+                        (lambda (session-id on-event &rest args)
+                          (apply start-stream
+                                 session-id
+                                 (lambda (name data)
+                                   (unless (equal name "response.completed")
+                                     (funcall on-event name data)))
+                                 args))))
+               (omnigent--side-chat-ask (alist-get 'id body) question callback nil)))
+         (funcall callback status body)))))
+
   (gatsby>defcommand gatsby>omnigent-prepare-current-change ()
     "Open a Magit commit editor with a draft for the current Omnigent session."
     (require 'magit)
@@ -31,7 +51,7 @@
                   (or (omnigent-conversation--default-directory id t)
                       (user-error "No workspace directory for this session"))))
       (message "Generating commit message...")
-      (omnigent-side-chat-ask
+      (gatsby>>omnigent-ask-for-commit-message
        id
        "Stage all changes you made and have not committed yet in this session, use commit-message skill to generate a commit message. Do not use tools or create a commit and return just the commit message."
        (lambda (status response)
