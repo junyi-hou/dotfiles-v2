@@ -10,8 +10,9 @@
   :ensure (:host github :repo "junyi-hou/emacs-omnigent")
   :custom
   (omnigent-side-window-width 0.2)
-  (omnigent-transport-session-limit 100)
+  (omnigent-transport-session-limit 10)
   (omnigent-completion-frontend 'corfu)
+  ;; (omnigent-workspace-diff-function #'ssdf-from-diff-buffer)
   (omnigent-session-default-agent "codex-native-ui")
   (omnigent-session-agent-overrides '(("polly" (harness_override . "codex"))))
   (omnigent-session-default-model "gpt-6.2-sol")
@@ -19,17 +20,16 @@
   (omnigent-side-chat-display-action
    '(display-buffer-in-side-window (side . right) (window-width . 0.2)))
   :hook
-  (omnigent-ui-sessions-mode
-   . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-ui-sessions-mode 'motion)))
-  (omnigent-ui-workspace-mode
-   . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-ui-workspace-mode 'motion)))
+  (omnigent-session-mode
+   . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-session-mode 'motion)))
   :config
   (gatsby>defcommand gatsby>omnigent-prepare-current-change ()
     "Open a Magit commit editor with a draft for the current Omnigent session."
     (require 'magit)
-    (pcase-let* ((`(,id . ,title) (omnigent-ui--action-target))
+    (pcase-let* ((`(,id . ,title) (omnigent--action-target))
                  (directory
-                  (file-name-as-directory (omnigent-ui--workspace-filename id ""))))
+                  (or (omnigent-conversation--default-directory id t)
+                      (user-error "No workspace directory for this session"))))
       (message "Generating commit message...")
       (omnigent-side-chat-ask
        id
@@ -45,30 +45,24 @@
                        (magit-commit-create (list "--edit" "-m" commit-message))
                      (message
                       "Stage the changes and resolve any conflicts before committing")))))
-           (omnigent-ui--action-result
+           (omnigent--action-result
             "Generate commit message for" title status response))))))
   :evil-bind
-  ((:maps omnigent-ui-sessions-mode-map :states motion)
-   ("C" . #'omnigent-ui-create-project)
+  ((:maps omnigent-session-mode-map :states motion)
+   ("C" . #'omnigent-session-create-project)
    ("c" . #'omnigent-sessions-create)
-   ("a" . #'omnigent-ui-archive-at-point)
-   ("d" . #'omnigent-ui-delete-at-point)
-   ("RET" . #'omnigent-ui-sessions-open)
-   ("r" . #'omnigent-ui-refresh)
-   ("SPC r" . #'omnigent-ui-refresh)
-   ("f" . #'omnigent-ui-find-project)
-   ("m" . #'omnigent-ui-move-session)
-   ("zc" . #'omnigent-ui-toggle-project)
-   ("zo" . #'omnigent-ui-toggle-project)
-   ("+" . #'omnigent-ui-increase-session-limit)
-   ("-" . #'omnigent-ui-decrease-session-limit)
-
-   (:maps omnigent-ui-workspace-mode-map :states motion)
-   ("r" . #'omnigent-ui-workspace-refresh)
-   ("SPC r" . #'omnigent-ui-workspace-refresh)
-   ("RET" . #'omnigent-ui-workspace-diff)
-   ("M-RET" . #'omnigent-ui-workspace-visit-file)
-   ("SPC g g" . #'omnigent-ui-workspace-magit-status)
+   ("a" . #'omnigent-session-archive-at-point)
+   ("k" . #'omnigent-session-delete-at-point)
+   ("d" . #'omnigent-workspace-diff)
+   ("RET" . #'omnigent-session-open-at-point)
+   ("r" . #'omnigent-session-refresh)
+   ("SPC r" . #'omnigent-session-refresh)
+   ("f" . #'omnigent-session-find-project)
+   ("m" . #'omnigent-session-move-session)
+   ("zc" . #'omnigent-session-toggle-tree)
+   ("zo" . #'omnigent-session-toggle-tree)
+   ("+" . #'omnigent-session-increase-session-limit)
+   ("-" . #'omnigent-session-decrease-session-limit)
 
    (:maps omnigent-conversation-mode-map :states (normal insert))
    ("M-RET" . #'omnigent-conversation-send)
@@ -84,7 +78,7 @@
    ("SPC a" . #'omnigent-conversation-archive)
    ("SPC g c" . #'gatsby>omnigent-prepare-current-change)
    ("SPC g g" . #'magit-status)
-   ("SPC u" . #'omnigent-ui-generate-session-title)
+   ("SPC u" . #'omnigent-generate-session-title)
 
    ("zc" . #'omnigent-conversation-close-block)
    ("zo" . #'omnigent-conversation-open-block)
