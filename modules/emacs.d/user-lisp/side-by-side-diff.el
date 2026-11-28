@@ -16,6 +16,7 @@
 (require 'eieio)
 (require 'outline)
 (require 'ansi-color)
+(require 'mwheel)
 
 (declare-function magit-current-section "magit-section")
 (declare-function magit-section-lineage "magit-section")
@@ -426,11 +427,34 @@ Record TYPE for patch construction and OLD-LINE and NEW-LINE for navigation."
 ;;;; Scroll synchronization
 
 (defun ssdf--sync ()
-  "Sync point and window-start of peer buffer to match the current buffer."
+  "Sync the peer pane with the pane that received the command."
+  (let ((window
+         (pcase this-command
+           ('mwheel-scroll (mouse-wheel--get-scroll-window last-command-event))
+           ((or 'scroll-bar-drag 'scroll-bar-toolkit-scroll
+                'scroll-bar-scroll-up 'scroll-bar-scroll-down)
+            (posn-window (event-start last-command-event)))
+           ((or 'pixel-scroll-precision 'pixel-scroll-start-momentum)
+            (let* ((target (mwheel-event-window last-command-event))
+                   (window (if (framep target) (frame-selected-window target) target)))
+              (if (and (eq this-command 'pixel-scroll-precision)
+                       (let ((delta (cdr (nth 4 last-command-event))))
+                         (or (null delta)
+                             (> (abs (round delta)) (window-text-height window t)))))
+                  (mouse-wheel--get-scroll-window last-command-event)
+                window)))
+           (_ (selected-window)))))
+    (when (window-live-p window)
+      (with-selected-window window
+        (ssdf--sync-peer)))))
+
+(defun ssdf--sync-peer ()
+  "Match the peer pane's point and vertical scroll position to this pane."
   (when (and (not ssdf--syncing) ssdf--peer (buffer-live-p ssdf--peer))
     (let ((ssdf--syncing t)
           (point-line (line-number-at-pos))
-          (start-line (line-number-at-pos (window-start))))
+          (start-line (line-number-at-pos (window-start)))
+          (vscroll (window-vscroll nil t)))
       (dolist (win (get-buffer-window-list ssdf--peer nil t))
         (with-selected-window win
           (goto-char (point-min))
@@ -440,7 +464,9 @@ Record TYPE for patch construction and OLD-LINE and NEW-LINE for navigation."
                    (goto-char (point-min))
                    (forward-line (1- start-line))
                    (point))))
-            (set-window-start win start t)))))))
+            (set-window-start win start t)
+            (unless (= (window-vscroll win t) vscroll)
+              (set-window-vscroll win vscroll t))))))))
 
 ;;;; Visual-line selection
 

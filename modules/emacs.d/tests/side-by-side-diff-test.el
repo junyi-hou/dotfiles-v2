@@ -661,6 +661,30 @@ position a region first."
        (with-current-buffer (get-buffer ssdf--left-name)
          ,@body))))
 
+(ert-deftest ssdf-sync--mouse-wheel-over-inactive-pane ()
+  (let ((hunk (ssdf--hunk-create
+               :file "first" :header "@@ -1,100 +1,100 @@"
+               :old-start 1 :new-start 1
+               :lines (make-list 100 '(context . "line"))))
+        (mouse-wheel-follow-mouse t)
+        (mouse-wheel-scroll-amount '(3))
+        (mouse-wheel-inhibit-click-time nil))
+    (cl-letf (((symbol-function 'ssdf--parse-delta) #'identity))
+      (unwind-protect
+          (progn
+            (ssdf-display-diff (list hunk))
+            (let* ((left (selected-window))
+                   (right (get-buffer-window ssdf--right-name))
+                   (start (window-start right))
+                   (this-command 'mwheel-scroll)
+                   (last-command-event (list 'wheel-down (list right 1 '(0 . 0) 0))))
+              (mwheel-scroll last-command-event)
+              (should (> (window-start right) start))
+              (run-hooks 'post-command-hook)
+              (should (eq (selected-window) left))
+              (should (= (window-start left) (window-start right)))))
+        (ssdf-quit)))))
+
 (ert-deftest ssdf-adjust-context--restores-right-pane-point ()
   (let* ((wide (ssdf--hunk-create
                 :file "first" :header "@@ -10,4 +20,3 @@"
