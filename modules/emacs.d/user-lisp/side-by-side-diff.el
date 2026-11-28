@@ -299,16 +299,16 @@ side is padded so context lines stay vertically aligned."
                 (concat header "\n"))
               'face 'ssdf-hunk-heading))
 
-(defun ssdf--insert-line (buf type text)
+(defun ssdf--insert-line (buf type text old-line new-line)
   "Insert TEXT plus a newline into BUF; apply padding face when TYPE is padding.
-The TYPE (context/removed/added/padding) is recorded as the `'ssdf-type'
-text property on the inserted line so that patch construction can
-recover it later."
+Record TYPE for patch construction and OLD-LINE and NEW-LINE for navigation."
   (with-current-buffer buf
     (let ((inhibit-read-only t)
           (start (point)))
       (insert text "\n")
       (put-text-property start (point) 'ssdf-type type)
+      (add-text-properties start (point)
+                           (list 'ssdf-old-line old-line 'ssdf-new-line new-line))
       (when (eq type 'padding)
         (add-face-text-property start (point) 'ssdf-padding nil)))))
 
@@ -346,8 +346,12 @@ recover it later."
          in
          (cdr aligned)
          do
-         (ssdf--insert-line left-buf ltype ltext)
-         (ssdf--insert-line right-buf rtype rtext))))))
+         (let ((old-line (unless (eq ltype 'padding) old-start))
+               (new-line (unless (eq rtype 'padding) new-start)))
+           (ssdf--insert-line left-buf ltype ltext old-line new-line)
+           (ssdf--insert-line right-buf rtype rtext old-line new-line)
+           (when old-line (cl-incf old-start))
+           (when new-line (cl-incf new-start))))))))
 
 ;;;; Dimming
 
@@ -894,22 +898,71 @@ before discarding."
     (when (get-buffer-window (current-buffer))
       (recenter 0))))
 
+(defun ssdf--file-headings ()
+  "Return an alist of file names and heading positions in display order."
+  (save-excursion
+    (goto-char (point-min))
+    (let (headings)
+      (while (re-search-forward "^=== \\(.+\\) ===$" nil t)
+        (unless (get-text-property (match-beginning 0) 'ssdf-type)
+          (push (cons (match-string-no-properties 1) (match-beginning 0)) headings)))
+      (nreverse headings))))
+
+(defun ssdf--restore-context-point (files line line-property column)
+  "Restore point in the original file or a following file from FILES.
+In the original file, find the closest LINE using LINE-PROPERTY and restore COLUMN."
+  (let* ((headings (ssdf--file-headings))
+         (original (assoc (car files) headings))
+         (target (or original
+                     (seq-some (lambda (file) (assoc file headings)) (cdr files))
+                     (car (last headings)))))
+    (when target
+      (goto-char (cdr target))
+      (when (and original line)
+        (let ((end (cdr (cadr (member original headings))))
+              (best (point))
+              (distance most-positive-fixnum))
+          (forward-line 1)
+          (while (and (< (point) (or end (point-max))) (> distance 0))
+            (when-let* ((candidate (get-text-property (point) line-property))
+                        (gap (abs (- candidate line))))
+              (when (< gap distance)
+                (setq best (point) distance gap)))
+            (forward-line 1))
+          (goto-char best)
+          (move-to-column column))))))
+
 (defun ssdf--adjust-context (delta)
-  "Change context lines by DELTA and refresh."
-  (let* ((file-name (ssdf--current-file-name))
+  "Change context lines by DELTA and keep point near the same file line."
+  (let* ((buffer (current-buffer))
+         (headings (ssdf--file-headings))
+         (file (or (seq-find (lambda (heading) (<= (cdr heading) (point)))
+                             (reverse headings))
+                   (car headings)))
+         (files (mapcar #'car (member file headings)))
+         (right (equal (buffer-name) ssdf--right-name))
+         (line-property (if right 'ssdf-new-line 'ssdf-old-line))
+         (pos (line-beginning-position))
+         (line (or (get-text-property pos line-property)
+                   (get-text-property pos (if right 'ssdf-new-start 'ssdf-old-start))))
+         (column (current-column))
          (source-fn
           (or ssdf--source-fn
               (and (buffer-live-p ssdf--peer)
                    (buffer-local-value 'ssdf--source-fn ssdf--peer))))
          (new-ctx (max 0 (+ (or ssdf--context ssdf-default-context) delta))))
+    (when (eq (get-text-property pos 'ssdf-type) 'padding)
+      (setq line-property (if right 'ssdf-old-line 'ssdf-new-line)
+            line (get-text-property pos line-property)))
     (unless source-fn
       (user-error "Cannot adjust context: diff source unavailable"))
     (ssdf-display-diff
      (funcall source-fn new-ctx)
      :context new-ctx
      :source-fn source-fn)
-    (when file-name
-      (ssdf--goto-file-heading file-name))))
+    (select-window (get-buffer-window buffer))
+    (ssdf--restore-context-point files line line-property column)
+    (ssdf--sync)))
 
 ;;;; Quit
 

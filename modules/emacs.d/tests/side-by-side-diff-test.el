@@ -661,6 +661,47 @@ position a region first."
        (with-current-buffer (get-buffer ssdf--left-name)
          ,@body))))
 
+(ert-deftest ssdf-adjust-context--restores-right-pane-point ()
+  (let* ((wide (ssdf--hunk-create
+                :file "first" :header "@@ -10,4 +20,3 @@"
+                :old-start 10 :new-start 20
+                :lines '((context . "before") (removed . "old")
+                         (removed . "extra") (added . "new") (context . "after"))))
+         (narrow (ssdf--hunk-create
+                  :file "first" :header "@@ -11,2 +21 @@"
+                  :old-start 11 :new-start 21
+                  :lines '((removed . "old") (removed . "extra") (added . "new"))))
+         (next (ssdf--hunk-create
+                :file "second" :header "@@ -1 +1 @@"
+                :old-start 1 :new-start 1
+                :lines '((removed . "old") (added . "new"))))
+         (source (lambda (context)
+                   (pcase context
+                     (6 (list wide next))
+                     (3 (list narrow next))
+                     (0 (list next))))))
+    (cl-letf (((symbol-function 'ssdf--parse-delta) #'identity))
+      (unwind-protect
+          (progn
+            (ssdf-display-diff (funcall source 3) :context 3 :source-fn source)
+            (select-window (get-buffer-window ssdf--right-name))
+            (ssdf-next-hunk)
+            (forward-line 2)
+            (ssdf-increase-context 1)
+            (should (equal (buffer-name) ssdf--right-name))
+            (should (eq (get-text-property (point) 'ssdf-type) 'padding))
+            (should (= (get-text-property (point) 'ssdf-old-line) 12))
+            (forward-line 1)
+            (move-to-column 2)
+            (ssdf-decrease-context 1)
+            (should (= (get-text-property (point) 'ssdf-new-line) 21))
+            (should (= (current-column) 2))
+            (ssdf-decrease-context 1)
+            (should (looking-at "=== second ==="))
+            (should (= (line-number-at-pos)
+                       (with-current-buffer ssdf--left-name (line-number-at-pos)))))
+        (ssdf-quit)))))
+
 (ert-deftest ssdf-discard--unstaged-hunk ()
   "Discarding an unstaged hunk reverts the working tree; index and HEAD stay untouched."
   (let ((repo (ssdf-test--make-repo '(("mod.txt" . "first\nold\nlast\n")))))
