@@ -28,6 +28,16 @@ conversation to ensure awareness of communication requirements.
 
 ## External Actions
 
+When the user invokes the `development-loop` skill, the invocation authorizes
+the following actions for that task without separate confirmation:
+
+- Create commits for the task.
+- Push the task branch.
+- Open, update, and merge the task's pull request.
+
+All other restrictions in this section still apply. Ask before deleting a
+remote branch or taking any other remote action outside this exception.
+
 - Do not commit changes, ever.
 - Do not push branches, tags, or any ref to a remote.
 - Do not open, review, comment on, merge, or close pull requests.
@@ -47,20 +57,3 @@ conversation to ensure awareness of communication requirements.
   instead.
 - Use the `asd-ste100-skill` skill for agent responses.
 - Use the `asd-ste100-skill` skill when writing documents.
-
-## Peer Agent Coordination
-
-This section applies only when you run inside pi with the `intercom`
-tool loaded. Other agents ignore it.
-
-- At session start, call `intercom({ action: "list" })`. Record each peer name, working
-  directory, and status.
-- You can check for peer activity in
-  `<PROJECT-ROOT>/.agent-shell/transcripts/`. Transcripts are Markdown files with an
-  agent name and working directory header. Match peers by working directory. Read the
-  newest files first.
-- When a peer change affects your work, contact that peer through intercom. Use `send`
-  for notices the peer can read later. Use `ask` only when you cannot proceed without
-  the answer.
-- After you change shared code or contracts, send a short notice to affected peers. Name
-  the files and describe the new behavior.
