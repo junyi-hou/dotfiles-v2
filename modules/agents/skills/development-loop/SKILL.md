@@ -5,9 +5,10 @@ description: Complete a feature or fix from a fresh main branch through tests, p
 
 # Development Loop
 
-Use this skill when the user requests the full development loop. Follow the
-repository instructions. If they require confirmation, confirm the exact action
-before committing, using the remote, or deleting branches.
+Use this skill when the user requests the full development loop. Apply any
+`development-loop` exception in `AGENTS.md` before asking for confirmation.
+If the exception covers PR creation or merge, run the command when its workflow
+conditions are met. Follow active tool approval requirements.
 
 ## Branch and test
 
@@ -47,9 +48,12 @@ before committing, using the remote, or deleting branches.
 
 ## Clean up
 
-8. Confirm that GitHub reports the pull request as merged. Delete the local and
-   remote task branches if they still exist. Preserve all uncommitted work.
-   Check that each branch still points to the verified head before deleting it.
+8. Confirm that GitHub reports the pull request as merged. Delete the local
+   and remote task branches if they still exist and point to the verified head
+   of the merged pull request. Apply the cleanup exception in `AGENTS.md` if
+   it covers the deletion. Preserve all uncommitted work.
+   For remote deletion, use `git push --force-with-lease=refs/heads/<branch>:<verified-sha> <remote> :refs/heads/<branch>`
+   so Git rejects the deletion if the remote branch has moved.
    After a rebase merge, Git can refuse local deletion because the commit IDs
    changed. Use the verified head of the merged pull request to justify forced
    local deletion. If cleanup would discard work, leave the branch in place

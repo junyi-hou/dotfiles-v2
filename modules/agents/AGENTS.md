@@ -28,15 +28,19 @@ conversation to ensure awareness of communication requirements.
 
 ## External Actions
 
-When the user invokes the `development-loop` skill, the invocation authorizes
-the following actions for that task without separate confirmation:
+When the user invokes `development-loop`, skip the confirmation rules in this
+section for these actions on the current task:
 
 - Create commits for the task.
 - Push the task branch.
-- Open, update, and merge the task's pull request.
+- Create the task's pull request (`gh pr create`).
+- Update the task's pull request.
+- Merge the task's pull request (`gh pr merge`) when the skill's merge checks pass.
 
-All other restrictions in this section still apply. Ask before deleting a
-remote branch or taking any other remote action outside this exception.
+The skill also authorizes local and remote task branch cleanup after a
+confirmed merge. Delete a task branch only if it still points to the verified
+head of the merged pull request. Apply the rules below to actions outside
+this exception.
 
 - Do not commit changes, ever.
 - Do not push branches, tags, or any ref to a remote.
