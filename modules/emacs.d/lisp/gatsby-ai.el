@@ -11,19 +11,33 @@
   :ensure (:host github :repo "junyi-hou/emacs-omnigent")
   :custom
   (omnigent-side-window-width 0.2)
-  (omnigent-transport-session-limit 10)
+  (omnigent-transport-session-limit 20)
   (omnigent-completion-frontend 'corfu)
-  ;; (omnigent-workspace-diff-function #'ssdf-from-diff-buffer)
   (omnigent-session-default-agent "codex-native-ui")
-  (omnigent-session-agent-overrides '(("polly" (harness_override . "codex"))))
-  (omnigent-session-default-model "gpt-6.2-sol")
-  (omnigent-session-default-reasoning-effort "low")
+  (omnigent-session-agent-overrides
+   '(("polly" (harness_override . "codex"))
+     ("codex-native-ui" (model_override . "gpt-6.2-sol") (reasoning_effort . "low"))))
   (omnigent-side-chat-display-action
    '(display-buffer-in-side-window (side . right) (window-width . 0.2)))
   :hook
   (omnigent-session-mode
    . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-session-mode 'motion)))
   :config
+
+  (gatsby>defcommand gatsby>omnigent-open-eshell-at-workspace-root ()
+    (let ((default-directory (omnigent-workspace-default-directory)))
+      (when (and (file-remote-p default-directory)
+                 (not (y-or-n-p (format "Open Eshell in %s? " default-directory))))
+        (user-error "Canceled opening remote Eshell"))
+      (call-interactively #'gatsby>eshell-open-or-switch)))
+
+  (gatsby>defcommand gatsby>omnigent-magit-status-at-workspace-root ()
+    (let ((default-directory (omnigent-workspace-default-directory)))
+      (when (and (file-remote-p default-directory)
+                 (not
+                  (y-or-n-p (format "Open magit status in %s? " default-directory))))
+        (user-error "Canceled opening remote magit status"))
+      (call-interactively #'magit-status)))
 
   (defun gatsby>magit-commit-from-omnigent (args)
     "Select an Omnigent session and open a commit draft with Magit ARGS."
@@ -140,10 +154,13 @@
    ("SPC f" . #'omnigent-conversation-fork)
    ("SPC m" . #'omnigent-conversation-set-model)
    ("SPC t" . #'omnigent-conversation-set-effort)
+   ("SPC a" . #'omnigent-conversation-set-permission)
    ("SPC a" . #'omnigent-conversation-archive)
-   ("SPC g g" . #'magit-status)
    ("SPC u" . #'omnigent-generate-session-title)
    ("SPC q" . #'kill-buffer-and-window)
+
+   ("SPC g g" . #'gatsby>omnigent-magit-status-at-workspace-root)
+   ("SPC o s" . #'gatsby>omnigent-open-eshell-at-workspace-root)
 
    ("zc" . #'omnigent-conversation-close-block)
    ("zo" . #'omnigent-conversation-open-block)
