@@ -83,13 +83,13 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/29/aa/e54a49d0927b2fa7b86bc94dbde57125e38e8cfca7a31b6764e8dbf35e9f/cachetools-7.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/2e/d7/58311fb344d7ccfb0728b81760676dfaa40d5c4d55ddc26a0766e674d7e5/omnigent_client-0.22.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/38/0c/b54a4fdd7f90a3af8b02ebc9ce6712c2c208b7926a2f7bad95c33ebbe943/uvicorn-0.54.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/39/88/4131c51ff87b7cd7f82a1194d0c0a2b7ca68c72d9da04c3b7e69ab91a79f/pydantic_settings-2.16.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/46/c2/59c5b6cf4b762d80de04cf60f2d0deba1da2f4172a91c41eaee8933080a8/regex-2026.11.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/47/fa/3f48ccd132ace0e9655c8884702f0157c0d8b7122eeca88256366eee8548/omnigent_ui_sdk-0.21.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/4f/d3/a8b22fa575b297cd6e3e3b0155c7e25db170edf1c74783d6a31a2490b8d9/argon2_cffi-25.1.0-py3-none-any.whl
@@ -127,9 +127,9 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/95/35/77ed86be430bd179d34905d62cdb5ba6747c635737092088fcf03c753c61/types_requests-2.33.0.20261030-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/9a/e3/0cc833cf682d5a58d0138afca69b053f20434a0f1a82fbf1ebc4e61b07d9/omnigent-0.21.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/9e/c3/059298687310d527a58bb01f3b1965787ee3b40dce76752eda8b44e9a2c5/pexpect-4.9.0-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/a3/52/894a0d194002a6c38c59f65d9b52be9eadcf11b1ef7fe1a2c7e0f3f2daca/omnigent_ui_sdk-0.22.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/a9/2d/610db864d7513158cebb8f36cc88e67e73bd6c7aa1905ef18d89e1281c81/opentelemetry_api-1.45.2-py3-none-any.whl
@@ -144,9 +144,9 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/b7/46/f5af3402b579fd5e11573ce652019a67074317e18c1935cc0b4ba9b35552/secretstorage-3.5.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b9/28/740605fe81c0afc5216074adc1486d43e8985abfa9e318e761eb78f6298c/claude_agent_sdk-0.2.180-py3-none-manylinux_2_17_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/c4/ee/8b32994cc36b2b7fe31a40cc45be4dded9d5d6dcd8d8c8a07ad4f1888c75/omnigent-0.22.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/cd/f5/3dd85d583e55be76cd02b1fc9bbec771b12d63124b01661d9535ccf8721f/annotated_doc-0.0.6-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/d2/45/e00db9a8a9dd0b407f1b60aac37cf447a50a0c26b677f7ebe2859cf2ec2f/omnigent_client-0.21.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d2/fd/6668e5aec43ab844de6fc74927e155a3b37bf40d7c3790e49fc0406b6578/httpx_sse-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/da/46/7d84138a60a8bd796825b2d38ebe92d0d16501ca57d501b7c5d677401bbc/tomlkit-0.15.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/db/f3/3996583dd2906297a637af12114deddf7658af6e683fedb83be061983fb5/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl
@@ -229,6 +229,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/29/aa/e54a49d0927b2fa7b86bc94dbde57125e38e8cfca7a31b6764e8dbf35e9f/cachetools-7.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/2e/d7/58311fb344d7ccfb0728b81760676dfaa40d5c4d55ddc26a0766e674d7e5/omnigent_client-0.22.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/32/72/98342feb672507c8f3a69e34b4fa8961f608edba5c1a48a6f47156d92cb5/protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl
       - pypi: https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl
@@ -236,7 +237,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/39/4b/f2ed53d83aa44ac19599ac0a54897f867fafb95f406980d1e24083f8cbe3/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/39/88/4131c51ff87b7cd7f82a1194d0c0a2b7ca68c72d9da04c3b7e69ab91a79f/pydantic_settings-2.16.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/47/fa/3f48ccd132ace0e9655c8884702f0157c0d8b7122eeca88256366eee8548/omnigent_ui_sdk-0.21.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/4f/d3/a8b22fa575b297cd6e3e3b0155c7e25db170edf1c74783d6a31a2490b8d9/argon2_cffi-25.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl
@@ -269,10 +269,10 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/95/35/77ed86be430bd179d34905d62cdb5ba6747c635737092088fcf03c753c61/types_requests-2.33.0.20261030-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/9a/e3/0cc833cf682d5a58d0138afca69b053f20434a0f1a82fbf1ebc4e61b07d9/omnigent-0.21.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/9e/c3/059298687310d527a58bb01f3b1965787ee3b40dce76752eda8b44e9a2c5/pexpect-4.9.0-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/a2/f0/d6613774d86fbf6d145751d43c59875e47a6f9f17daee0aef173bd36d90e/markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl
+      - pypi: https://files.pythonhosted.org/packages/a3/52/894a0d194002a6c38c59f65d9b52be9eadcf11b1ef7fe1a2c7e0f3f2daca/omnigent_ui_sdk-0.22.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/a9/2d/610db864d7513158cebb8f36cc88e67e73bd6c7aa1905ef18d89e1281c81/opentelemetry_api-1.45.2-py3-none-any.whl
@@ -285,17 +285,16 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c1/39/6618e541658d5a687a8d4962fc304350073a8f322bc4c62e8ed4c2d514d6/pydantic_core-2.50.4-cp312-cp312-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/c2/96/52f82637a6c73d419a8dc9100f6c092e10ee15344af03d36f12ad684efa7/sqlalchemy-2.1.8-cp312-cp312-macosx_11_0_arm64.whl
+      - pypi: https://files.pythonhosted.org/packages/c4/ee/8b32994cc36b2b7fe31a40cc45be4dded9d5d6dcd8d8c8a07ad4f1888c75/omnigent-0.22.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c7/8a/894799b485fe9473ad10422a0d9668e53fb78e3a2b5cc6061159572844ad/watchfiles-1.3.0-cp310-abi3-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/cd/f5/3dd85d583e55be76cd02b1fc9bbec771b12d63124b01661d9535ccf8721f/annotated_doc-0.0.6-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/d2/45/e00db9a8a9dd0b407f1b60aac37cf447a50a0c26b677f7ebe2859cf2ec2f/omnigent_client-0.21.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d2/fd/6668e5aec43ab844de6fc74927e155a3b37bf40d7c3790e49fc0406b6578/httpx_sse-0.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/da/46/7d84138a60a8bd796825b2d38ebe92d0d16501ca57d501b7c5d677401bbc/tomlkit-0.15.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/da/ed/0916b8b7ebd1deeaf22acba71b68c57b4b6b69aa1918f3812dea208b4276/httptools-0.9.0-cp312-cp312-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/dd/1b/6b1b4164ec734cac911460ab599bfbe46afedd42c5c9627fe4235942c314/python_multipart-0.0.33-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/de/02/1156d5f5307f573b901b14373848b84e69ca6cab09169b8cc97d16a181f9/griffelib-2.4.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/df/37/b2e367987371514253ec9e514637f457deaacb7acc1c900814f3a6421e0f/google_re2-1.1.20251105-1-cp312-cp312-macosx_14_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/e5/56/d194340cc4a57535e82e1bee9e89667ac4b7c13b5d3f59686deae3094dd5/cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/e5/8c/d130d668781f2c77d106c007b6c6c1d9db68239107c41ba109f09e6c218a/websockets-14.2-cp312-cp312-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/e7/c8/693809898870237d82785a03f3b2b58fe4c9f14669f84a7d4e623c92a59e/charset_normalizer-3.5.2-cp312-cp312-macosx_10_13_universal2.whl
@@ -304,6 +303,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/90/5d0096a325aa0f83ba7a3968bfb485b67e32c947bdf9cd0fcb4b485be718/filelock-4.2.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/f2/58/bc8954bda5fcda97bd7c19be11b85f91973d67a706ed4a3aec33e7de22db/jaraco_context-6.1.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/f4/0a/0747c92dbebe2c09a26bd7386d372b5c5a9926236b4f3d69bb8f15db05cb/google_re2-1.1.20251105-1-cp312-cp312-macosx_15_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/f5/f4/e58bc33317c92a0203664daaf00bf6f41166cc0149e5d6870a03f7cd004a/mcp-1.30.0-py3-none-any.whl
   default:
     channels:
@@ -4893,6 +4893,15 @@ packages:
   - rpds-py>=0.7.0
   - typing-extensions>=4.4.0 ; python_full_version < '3.13'
   requires_python: '>=3.10'
+- pypi: https://files.pythonhosted.org/packages/2e/d7/58311fb344d7ccfb0728b81760676dfaa40d5c4d55ddc26a0766e674d7e5/omnigent_client-0.22.0-py3-none-any.whl
+  name: omnigent-client
+  version: 0.22.0
+  sha256: 963eee01d838c1399d40a70289cac0e4d1d6d6ffe3afbccb78ec356e78c09132
+  requires_dist:
+  - httpx>=0.27
+  - omnigent==0.22.0
+  - pydantic>=2.0,<3
+  requires_python: '>=3.12'
 - pypi: https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl
   name: click
   version: 8.5.1
@@ -4983,16 +4992,6 @@ packages:
   version: 2026.11.9
   sha256: ab4a0c5cd3df4b93841ba4a419a5438b2a4c78a4e418682fc674e3f50d56b857
   requires_python: '>=3.11'
-- pypi: https://files.pythonhosted.org/packages/47/fa/3f48ccd132ace0e9655c8884702f0157c0d8b7122eeca88256366eee8548/omnigent_ui_sdk-0.21.0-py3-none-any.whl
-  name: omnigent-ui-sdk
-  version: 0.21.0
-  sha256: 290568d0fb865ab3fefbb9bb664438cf0091bbd991342b480b3a4fb8ea31122b
-  requires_dist:
-  - omnigent-client==0.21.0
-  - prompt-toolkit>=3
-  - pyyaml>=6.0,<7
-  - rich>=13
-  requires_python: '>=3.12'
 - pypi: https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl
   name: typing-extensions
   version: 4.16.0
@@ -5428,105 +5427,6 @@ packages:
   version: 0.8.0
   sha256: f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
   requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/9a/e3/0cc833cf682d5a58d0138afca69b053f20434a0f1a82fbf1ebc4e61b07d9/omnigent-0.21.0-py3-none-any.whl
-  name: omnigent
-  version: 0.21.0
-  sha256: c97f54d90f34e8738379f68c7ad34a3c2a4dbbb3f86641e245db536ad51cab39
-  requires_dist:
-  - omnigent-client==0.21.0
-  - omnigent-ui-sdk==0.21.0
-  - pyyaml>=6.0,<7
-  - json5>=0.10,<1
-  - openai>=1.0,<2.45
-  - rich>=14,<16
-  - prompt-toolkit>=3.0,<4
-  - mcp>=1.0,<2
-  - starlette>=1.0.1,<2
-  - uvicorn[standard]>=0.30,<1
-  - websockets>=10.4,<15
-  - httpx>=0.27,<1
-  - ftfy>=6.0
-  - psutil>=5.9,<8
-  - cel-python>=0.5
-  - keyring>=24,<26
-  - pillow>=12.2,<14
-  - tomlkit>=0.12,<1
-  - alembic>=1.0,<2
-  - anyio>=4.0,<5
-  - cachetools>=5.0,<8
-  - filelock>=3.0
-  - click>=8.0,<10
-  - fastapi>=0.100,<1
-  - pexpect>=4.9,<5 ; sys_platform != 'win32'
-  - pyte>=0.8,<1 ; sys_platform != 'win32'
-  - pydantic>=2.0,<3
-  - sqlalchemy>=2.0,<3
-  - zstandard>=0.22,<1
-  - tiktoken>=0.7,<1
-  - opentelemetry-api>=1.20,<2
-  - claude-agent-sdk>=0.1.62
-  - openai-agents>=0.0.17
-  - pyjwt[crypto]>=2.8,<3
-  - argon2-cffi>=23.1,<26
-  - packaging>=23,<27
-  - certifi>=2026.10.19
-  - protobuf>=6,<8
-  - python-dateutil>=2.8,<3
-  - tzdata>=2024.1 ; sys_platform == 'win32'
-  - psycopg[binary]>=3.1,<4 ; extra == 'cockroachdb'
-  - sqlalchemy-cockroachdb>=2.0,<3 ; extra == 'cockroachdb'
-  - databricks-sdk[sandbox]>=0.153,<1 ; extra == 'all'
-  - opentelemetry-sdk>=1.20,<2 ; extra == 'all'
-  - opentelemetry-exporter-otlp-proto-grpc>=1.20,<2 ; extra == 'all'
-  - opentelemetry-exporter-otlp-proto-http>=1.20,<2 ; extra == 'all'
-  - opentelemetry-instrumentation-fastapi>=0,<1 ; extra == 'all'
-  - opentelemetry-instrumentation-httpx>=0,<1 ; extra == 'all'
-  - opentelemetry-instrumentation-sqlalchemy>=0,<1 ; extra == 'all'
-  - boto3>=1.30,<2 ; extra == 'bedrock'
-  - botocore>=1.30,<2 ; extra == 'bedrock'
-  - boto3>=1.30,<2 ; extra == 'kms'
-  - botocore>=1.30,<2 ; extra == 'kms'
-  - boto3>=1.30,<2 ; extra == 's3'
-  - botocore>=1.30,<2 ; extra == 's3'
-  - google-auth>=2.0,<3 ; extra == 'vertex'
-  - modal>=1.0,<2 ; extra == 'modal'
-  - daytona>=0.180,<1 ; extra == 'daytona'
-  - blaxel>=0.4.1,<0.5 ; extra == 'blaxel'
-  - boxlite>=0.9.5,<1 ; extra == 'boxlite'
-  - microsandbox>=0.6.9,<0.7 ; extra == 'microsandbox'
-  - cwsandbox>=0.24,<1 ; extra == 'cwsandbox'
-  - e2b>=2.26,<3 ; extra == 'e2b'
-  - islo>=0.3.5,<0.4 ; extra == 'islo'
-  - openshell>=0.1.0,<1 ; extra == 'openshell'
-  - kubernetes>=36,<38 ; extra == 'kubernetes'
-  - hvac>=2,<3 ; extra == 'vault'
-  - opentelemetry-sdk>=1.20,<2 ; extra == 'tracing'
-  - opentelemetry-exporter-otlp-proto-grpc>=1.20,<2 ; extra == 'tracing'
-  - opentelemetry-exporter-otlp-proto-http>=1.20,<2 ; extra == 'tracing'
-  - opentelemetry-instrumentation-fastapi>=0,<1 ; extra == 'tracing'
-  - opentelemetry-instrumentation-httpx>=0,<1 ; extra == 'tracing'
-  - opentelemetry-instrumentation-sqlalchemy>=0,<1 ; extra == 'tracing'
-  - openai-agents>=0.1,<1 ; extra == 'agents-sdk'
-  - opentelemetry-instrumentation-openai-agents-v2>=0.1 ; extra == 'agents-sdk'
-  - google-antigravity>=0.1,<1 ; extra == 'antigravity'
-  - protobuf>=7,<8 ; extra == 'antigravity'
-  - github-copilot-sdk>=1,<2 ; extra == 'copilot'
-  - sherpa-onnx>=1.13,<2 ; extra == 'dictation'
-  - sherpa-onnx-core>=1.13,<2 ; extra == 'dictation'
-  - numpy>=1.24,<3 ; extra == 'dictation'
-  - cursor-sdk>=0.1.7 ; extra == 'cursor'
-  - hindsight-client>=0.4.0 ; extra == 'hindsight'
-  - nimble-python>=1.2.0,<2 ; extra == 'nimble'
-  - omnigent-slack==0.21.0 ; extra == 'slack'
-  - psycopg[binary]>=3.1,<4 ; extra == 'postgres'
-  - databricks-sdk[sandbox]>=0.153,<1 ; extra == 'databricks'
-  - opentelemetry-distro>=0,<1 ; extra == 'databricks'
-  - omnigent[postgres] ; extra == 'databricks'
-  - pymysql>=1.1,<2 ; extra == 'databricks'
-  - databricks-mcp>=0.9.0 ; extra == 'databricks'
-  - databricks-ai-bridge>=0.19 ; extra == 'databricks'
-  - locust>=2.30,<3 ; extra == 'loadtest'
-  requires_python: '>=3.12'
 - pypi: https://files.pythonhosted.org/packages/9e/c3/059298687310d527a58bb01f3b1965787ee3b40dce76752eda8b44e9a2c5/pexpect-4.9.0-py2.py3-none-any.whl
   name: pexpect
   version: 4.9.0
@@ -5550,6 +5450,16 @@ packages:
   version: 3.0.4
   sha256: 0930db9bdc62d22944e10b066448bb65dc9abe9112880c7cab8da54db4284d5f
   requires_python: '>=3.9'
+- pypi: https://files.pythonhosted.org/packages/a3/52/894a0d194002a6c38c59f65d9b52be9eadcf11b1ef7fe1a2c7e0f3f2daca/omnigent_ui_sdk-0.22.0-py3-none-any.whl
+  name: omnigent-ui-sdk
+  version: 0.22.0
+  sha256: 5da93f77227bc3542a9687ff2e27c7d22a9fbf46d7d2aada4277d26419ff215d
+  requires_dist:
+  - omnigent-client==0.22.0
+  - prompt-toolkit>=3
+  - pyyaml>=6.0,<7
+  - rich>=13
+  requires_python: '>=3.12'
 - pypi: https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl
   name: tqdm
   version: 4.70.1
@@ -5780,6 +5690,107 @@ packages:
   - aiosqlite ; extra == 'aiosqlite'
   - sqlcipher3-binary ; extra == 'sqlcipher'
   requires_python: '>=3.11'
+- pypi: https://files.pythonhosted.org/packages/c4/ee/8b32994cc36b2b7fe31a40cc45be4dded9d5d6dcd8d8c8a07ad4f1888c75/omnigent-0.22.0-py3-none-any.whl
+  name: omnigent
+  version: 0.22.0
+  sha256: fd6ebc3b7b03bdf368526e763e46c36d9589b14a03cb7c8e60e58f1bd8d71840
+  requires_dist:
+  - omnigent-client==0.22.0
+  - omnigent-ui-sdk==0.22.0
+  - pyyaml>=6.0,<7
+  - json5>=0.10,<1
+  - openai>=1.0,<2.45
+  - rich>=14,<16
+  - prompt-toolkit>=3.0,<4
+  - mcp>=1.0,<2
+  - starlette>=1.0.1,<2
+  - uvicorn[standard]>=0.30,<1
+  - websockets>=10.4,<15
+  - httpx>=0.27,<1
+  - ftfy>=6.0
+  - psutil>=5.9,<8
+  - cel-python>=0.5
+  - keyring>=24,<26
+  - pillow>=12.2,<14
+  - tomlkit>=0.12,<1
+  - alembic>=1.0,<2
+  - anyio>=4.0,<5
+  - cachetools>=5.0,<8
+  - filelock>=3.0
+  - click>=8.0,<10
+  - fastapi>=0.100,<1
+  - pexpect>=4.9,<5 ; sys_platform != 'win32'
+  - pyte>=0.8,<1 ; sys_platform != 'win32'
+  - pydantic>=2.0,<3
+  - sqlalchemy>=2.0,<3
+  - zstandard>=0.22,<1
+  - tiktoken>=0.7,<1
+  - opentelemetry-api>=1.20,<2
+  - claude-agent-sdk>=0.1.62
+  - openai-agents>=0.0.17
+  - pyjwt[crypto]>=2.8,<3
+  - argon2-cffi>=23.1,<26
+  - packaging>=23,<27
+  - certifi>=2026.10.19
+  - protobuf>=6,<8
+  - python-dateutil>=2.8,<3
+  - tzdata>=2024.1 ; sys_platform == 'win32'
+  - psycopg[binary]>=3.1,<4 ; extra == 'cockroachdb'
+  - sqlalchemy-cockroachdb>=2.0,<3 ; extra == 'cockroachdb'
+  - databricks-sdk[sandbox]>=0.153,<1 ; extra == 'all'
+  - opentelemetry-sdk>=1.20,<2 ; extra == 'all'
+  - opentelemetry-exporter-otlp-proto-grpc>=1.20,<2 ; extra == 'all'
+  - opentelemetry-exporter-otlp-proto-http>=1.20,<2 ; extra == 'all'
+  - opentelemetry-instrumentation-fastapi>=0,<1 ; extra == 'all'
+  - opentelemetry-instrumentation-httpx>=0,<1 ; extra == 'all'
+  - opentelemetry-instrumentation-sqlalchemy>=0,<1 ; extra == 'all'
+  - boto3>=1.30,<2 ; extra == 'bedrock'
+  - botocore>=1.30,<2 ; extra == 'bedrock'
+  - boto3>=1.30,<2 ; extra == 'kms'
+  - botocore>=1.30,<2 ; extra == 'kms'
+  - boto3>=1.30,<2 ; extra == 's3'
+  - botocore>=1.30,<2 ; extra == 's3'
+  - google-auth>=2.0,<3 ; extra == 'vertex'
+  - modal>=1.0,<2 ; extra == 'modal'
+  - daytona>=0.180,<1 ; extra == 'daytona'
+  - blaxel>=0.4.1,<0.5 ; extra == 'blaxel'
+  - boxlite>=0.9.5,<1 ; extra == 'boxlite'
+  - microsandbox>=0.6.9,<0.7 ; extra == 'microsandbox'
+  - cwsandbox>=0.24,<1 ; extra == 'cwsandbox'
+  - e2b>=2.26,<3 ; extra == 'e2b'
+  - islo>=0.3.5,<0.4 ; extra == 'islo'
+  - openshell>=0.1.0,<1 ; extra == 'openshell'
+  - kubernetes>=36,<38 ; extra == 'kubernetes'
+  - boto3>=1.43.35,<2 ; extra == 'lambda-microvm'
+  - botocore>=1.43.35,<2 ; extra == 'lambda-microvm'
+  - hvac>=2,<3 ; extra == 'vault'
+  - opentelemetry-sdk>=1.20,<2 ; extra == 'tracing'
+  - opentelemetry-exporter-otlp-proto-grpc>=1.20,<2 ; extra == 'tracing'
+  - opentelemetry-exporter-otlp-proto-http>=1.20,<2 ; extra == 'tracing'
+  - opentelemetry-instrumentation-fastapi>=0,<1 ; extra == 'tracing'
+  - opentelemetry-instrumentation-httpx>=0,<1 ; extra == 'tracing'
+  - opentelemetry-instrumentation-sqlalchemy>=0,<1 ; extra == 'tracing'
+  - openai-agents>=0.1,<1 ; extra == 'agents-sdk'
+  - opentelemetry-instrumentation-openai-agents-v2>=0.1 ; extra == 'agents-sdk'
+  - google-antigravity>=0.1,<1 ; extra == 'antigravity'
+  - protobuf>=7,<8 ; extra == 'antigravity'
+  - github-copilot-sdk>=1,<2 ; extra == 'copilot'
+  - sherpa-onnx>=1.13,<2 ; extra == 'dictation'
+  - sherpa-onnx-core>=1.13,<2 ; extra == 'dictation'
+  - numpy>=1.24,<3 ; extra == 'dictation'
+  - cursor-sdk>=0.1.7 ; extra == 'cursor'
+  - hindsight-client>=0.4.0 ; extra == 'hindsight'
+  - nimble-python>=1.2.0,<2 ; extra == 'nimble'
+  - omnigent-slack==0.22.0 ; extra == 'slack'
+  - psycopg[binary]>=3.1,<4 ; extra == 'postgres'
+  - databricks-sdk[sandbox]>=0.153,<1 ; extra == 'databricks'
+  - opentelemetry-distro>=0,<1 ; extra == 'databricks'
+  - omnigent[postgres] ; extra == 'databricks'
+  - pymysql>=1.1,<2 ; extra == 'databricks'
+  - databricks-mcp>=0.9.0 ; extra == 'databricks'
+  - databricks-ai-bridge>=0.19 ; extra == 'databricks'
+  - locust>=2.30,<3 ; extra == 'loadtest'
+  requires_python: '>=3.12'
 - pypi: https://files.pythonhosted.org/packages/c7/8a/894799b485fe9473ad10422a0d9668e53fb78e3a2b5cc6061159572844ad/watchfiles-1.3.0-cp310-abi3-macosx_11_0_arm64.whl
   name: watchfiles
   version: 1.3.0
@@ -5826,15 +5837,6 @@ packages:
   version: 0.0.6
   sha256: 361ca0950cc7082f53fa69e9328409f40a62c61e57e0a47e1825a08078a58a53
   requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/d2/45/e00db9a8a9dd0b407f1b60aac37cf447a50a0c26b677f7ebe2859cf2ec2f/omnigent_client-0.21.0-py3-none-any.whl
-  name: omnigent-client
-  version: 0.21.0
-  sha256: 9ee80441859862c998ca79f675f89995abc214c8e146400f66747582aac2f9f6
-  requires_dist:
-  - httpx>=0.27
-  - omnigent==0.21.0
-  - pydantic>=2.0,<3
-  requires_python: '>=3.12'
 - pypi: https://files.pythonhosted.org/packages/d2/fd/6668e5aec43ab844de6fc74927e155a3b37bf40d7c3790e49fc0406b6578/httpx_sse-0.4.3-py3-none-any.whl
   name: httpx-sse
   version: 0.4.3
@@ -5877,11 +5879,6 @@ packages:
   requires_dist:
   - typing-extensions>=4.15.0
   requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/df/37/b2e367987371514253ec9e514637f457deaacb7acc1c900814f3a6421e0f/google_re2-1.1.20251105-1-cp312-cp312-macosx_14_0_arm64.whl
-  name: google-re2
-  version: 1.1.20251105
-  sha256: a3ac51b28cbf25c100dfd8849212d878d7005d1d4a7e129a10789043c56b6021
-  requires_python: ~=3.9
 - pypi: https://files.pythonhosted.org/packages/e5/56/d194340cc4a57535e82e1bee9e89667ac4b7c13b5d3f59686deae3094dd5/cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl
   name: cryptography
   version: 50.0.2
@@ -5988,6 +5985,11 @@ packages:
   - pytest-enabler>=3.4 ; extra == 'enabler'
   - pytest-mypy>=1.0.1 ; platform_python_implementation != 'PyPy' and extra == 'type'
   requires_python: '>=3.10'
+- pypi: https://files.pythonhosted.org/packages/f4/0a/0747c92dbebe2c09a26bd7386d372b5c5a9926236b4f3d69bb8f15db05cb/google_re2-1.1.20251105-1-cp312-cp312-macosx_15_0_arm64.whl
+  name: google-re2
+  version: 1.1.20251105
+  sha256: 5320da07dc3b7ac7f407514f42ac17d67e771ac7c7562d449571185e6fb601b2
+  requires_python: ~=3.9
 - pypi: https://files.pythonhosted.org/packages/f5/f4/e58bc33317c92a0203664daaf00bf6f41166cc0149e5d6870a03f7cd004a/mcp-1.30.0-py3-none-any.whl
   name: mcp
   version: 1.30.0

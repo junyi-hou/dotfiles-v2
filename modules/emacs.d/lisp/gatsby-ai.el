@@ -16,12 +16,31 @@
   (omnigent-session-default-agent "codex-native-ui")
   (omnigent-session-agent-overrides
    '(("polly" (harness_override . "codex"))
-     ("codex-native-ui" (model_override . "gpt-6.2-sol") (reasoning_effort . "low"))))
+     ("codex-native-ui" (model_override . "gpt-6.2-sol") (reasoning_effort . "low")
+      (terminal_launch_args
+       .
+       ["--sandbox"
+        "workspace-write"
+        "--ask-for-approval"
+        "on-request"
+        "-c"
+        "approvals_reviewer=\"auto_review\""]))))
   (omnigent-side-chat-display-action
    '(display-buffer-in-side-window (side . right) (window-width . 0.2)))
+
+  ;; self-hosted omnigent server
+  (omnigent-server-url "https://junyi-hou.duckdns.org")
+  (omnigent-username "junyi.yi.hou@gmail.com")
+  (omnigent-password-function #'gatsby>>omnigent-password)
+
   :hook
   (omnigent-session-mode
    . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-session-mode 'motion)))
+
+  :init
+  (defun gatsby>>omnigent-password ()
+    (sops-retrieve-secret "home-omnigent-server" t))
+
   :config
 
   (gatsby>defcommand gatsby>omnigent-open-eshell-at-workspace-root ()
@@ -60,7 +79,7 @@
                          (let ((workspace
                                 (file-name-as-directory
                                  (omnigent-workspace-local-filename
-                                  root "" (omnigent-workspace-host-mapping host)))))
+                                  root "" (omnigent-workspace-host-mapping session)))))
                            (or (string-prefix-p workspace directory)
                                (and (equal
                                      (file-remote-p workspace)
@@ -132,7 +151,7 @@
    ("c" . #'omnigent-sessions-create)
    ("a" . #'omnigent-session-archive-at-point)
    ("d" . #'omnigent-session-delete-at-point)
-   ("M-RET" . #'omnigent-workspace-diff)
+   ("M-RET" . #'omnigent-session-diff-at-point)
    ("RET" . #'omnigent-session-open-at-point)
    ("r" . #'omnigent-session-refresh)
    ("SPC r" . #'omnigent-session-refresh)
@@ -155,9 +174,12 @@
    ("SPC m" . #'omnigent-conversation-set-model)
    ("SPC t" . #'omnigent-conversation-set-effort)
    ("SPC p" . #'omnigent-conversation-set-permission)
-   ("SPC a" . #'omnigent-conversation-archive)
+   ("SPC A" . #'omnigent-conversation-archive)
    ("SPC u" . #'omnigent-generate-session-title)
    ("SPC q" . #'kill-buffer-and-window)
+
+   (:maps omnigent-conversation-mode-map :states (visual normal))
+   ("SPC a s" . #'omnigent-conversation-quote-response)
 
    ("SPC g g" . #'gatsby>omnigent-magit-status-at-workspace-root)
    ("SPC o s" . #'gatsby>omnigent-open-eshell-at-workspace-root)

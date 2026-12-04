@@ -7,6 +7,7 @@
 
 (use-package markdown-mode
   :ensure (:host github :repo "jrblevin/markdown-mode")
+  :custom (markdown-fontify-code-blocks-natively t)
   :init
   (with-eval-after-load 'eglot
     (add-to-list 'eglot-server-programs '(markdown-mode "harper-ls" "-s")))
