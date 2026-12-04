@@ -154,7 +154,7 @@
    ("SPC f" . #'omnigent-conversation-fork)
    ("SPC m" . #'omnigent-conversation-set-model)
    ("SPC t" . #'omnigent-conversation-set-effort)
-   ("SPC a" . #'omnigent-conversation-set-permission)
+   ("SPC p" . #'omnigent-conversation-set-permission)
    ("SPC a" . #'omnigent-conversation-archive)
    ("SPC u" . #'omnigent-generate-session-title)
    ("SPC q" . #'kill-buffer-and-window)
