@@ -35,6 +35,8 @@ section for these actions on the current task:
 - Push the task branch.
 - Create the task's pull request (`gh pr create`).
 - Update the task's pull request.
+- Run CI jobs for the task.
+- Rerun CI jobs for the task, including only failed jobs when applicable.
 - Merge the task's pull request (`gh pr merge`) when the skill's merge checks pass.
 
 The skill also authorizes local and remote task branch cleanup after a
