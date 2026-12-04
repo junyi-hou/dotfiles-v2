@@ -249,5 +249,5 @@ jobs:
 
       - name: Verify agent installation
         run: |
-          command -v pi
-          command -v pi-acp
+          command -v omnigent
+          command -v codex
