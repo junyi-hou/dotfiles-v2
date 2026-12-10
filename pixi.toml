@@ -33,7 +33,7 @@ ripgrep = "*"
 nodejs = "*"        # for acp
 go-sops = "*"       # for secret management
 tmux = "*"
-codex = "==0.167.2"
+codex = "==0.174.0"
 
 # lsp
 harper = "*"
