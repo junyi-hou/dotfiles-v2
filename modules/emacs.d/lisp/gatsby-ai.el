@@ -25,6 +25,7 @@
         "on-request"
         "-c"
         "approvals_reviewer=\"auto_review\""]))))
+  (omnigent-auto-register-host t)
   (omnigent-side-chat-display-action
    '(display-buffer-in-side-window (side . right) (window-width . 0.2)))
 
