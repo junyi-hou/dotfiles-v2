@@ -6,6 +6,7 @@
 
 (require 'gatsby--utility)
 (require 'seq)
+(require 'map)
 
 (use-package omnigent
   :ensure (:host github :repo "junyi-hou/emacs-omnigent")
@@ -34,6 +35,8 @@
   (omnigent-password-function #'gatsby>>omnigent-password)
   (omnigent-auto-register-host t)
   (omnigent-session-use-random-worktree t)
+  (omnigent-remove-worktree-if-archive t)
+  (omnigent-host-address-function #'gatsby>>omnigent-host-address-function)
 
   :hook
   (omnigent-session-mode
@@ -42,6 +45,17 @@
   :init
   (defun gatsby>>omnigent-password ()
     (sops-retrieve-secret "home-omnigent-server" t))
+
+  (defun gatsby>>omnigent-host-address-function (context)
+    (let* ((host-name (map-nested-elt context '(host name))))
+      (cond
+       ((equal host-name "raspberrypi")
+        (sops-retrieve-secret "rpi-server-ip" t))
+       ((equal host-name "laptop")
+        "127.0.0.1")
+       t
+       (user-error
+        "Unrecognized host name"))))
 
   :config
 
