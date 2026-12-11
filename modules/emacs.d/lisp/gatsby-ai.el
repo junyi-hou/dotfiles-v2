@@ -25,7 +25,6 @@
         "on-request"
         "-c"
         "approvals_reviewer=\"auto_review\""]))))
-  (omnigent-auto-register-host t)
   (omnigent-side-chat-display-action
    '(display-buffer-in-side-window (side . right) (window-width . 0.2)))
 
@@ -33,6 +32,8 @@
   (omnigent-server-url "https://junyi-hou.duckdns.org")
   (omnigent-username "junyi.yi.hou@gmail.com")
   (omnigent-password-function #'gatsby>>omnigent-password)
+  (omnigent-auto-register-host t)
+  (omnigent-session-use-random-worktree t)
 
   :hook
   (omnigent-session-mode

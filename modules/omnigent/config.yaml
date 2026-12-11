@@ -1,3 +1,6 @@
+host:
+  host_id: a7b87768b7a84b13a7463ac5600c400e
+  name: laptop
 providers:
   codex:
     cli: codex
@@ -7,3 +10,4 @@ providers:
     cli: pi
     default: pi
     kind: subscription
+server: https://junyi-hou.duckdns.org
