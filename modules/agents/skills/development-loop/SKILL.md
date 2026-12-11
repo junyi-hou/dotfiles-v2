@@ -71,3 +71,9 @@ conditions are met. Follow active tool approval requirements.
      Apply the same local branch cleanup after removing a linked worktree.
      If cleanup would discard work, leave the worktree or branch in place and
      report why.
+9. After GitHub reports the pull request as merged, fetch `origin` again from
+   the main worktree. Switch to `<default-branch>` if the switch preserves the
+   user's work. Run `git merge --ff-only origin/<default-branch>` to update the
+   local default branch. If local changes prevent the update, or if local
+   commits prevent the branch from matching `origin/<default-branch>`, preserve
+   the user's work and report the blocker.
