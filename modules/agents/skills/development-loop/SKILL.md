@@ -1,6 +1,6 @@
 ---
 name: development-loop
-description: Complete a feature or fix from a fresh main branch through tests, pull request review, rebase merge, and branch cleanup.
+description: Complete a feature or fix from an existing linked worktree or a new task branch through tests, pull request review, rebase merge, and cleanup.
 ---
 
 # Development Loop
@@ -12,10 +12,17 @@ conditions are met. Follow active tool approval requirements.
 
 ## Branch and test
 
-1. Check the worktree and staging area for existing changes. Use a separate
-   worktree if switching branches or staging files would disturb the user's work.
-   Fetch the latest `main` from the repository's remote. Create the task branch
-   from the fetched `main`.
+1. Check the worktree and staging area for existing changes. Use
+   `git worktree list --porcelain` to identify the current worktree. The first
+   entry is the main worktree. Fetch `origin` with `git fetch origin`. Use
+   `git remote show origin` to identify its default branch. Use the fetched
+   `origin/<default-branch>` as the base and `<default-branch>` as the PR target.
+   - In a linked worktree, keep its current branch as the task branch.
+     Rebase it with `git rebase origin/<default-branch>` before starting work.
+     Preserve existing work if the rebase would disturb it.
+   - In the main worktree, create a task branch from the fetched base. Use a
+     separate worktree if switching branches or staging files would disturb the
+     user's work.
 2. Add or update unit tests to specify the expected behavior. Run the new or
    changed tests before implementation to check that they detect the missing
    behavior. Implement the feature or fix.
@@ -35,7 +42,7 @@ conditions are met. Follow active tool approval requirements.
    `commit-message` skill to draft the message if available. Otherwise, use the
    repository's Conventional Commits format. Create the commit in this
    workflow after any required confirmation.
-6. Push the task branch and open a pull request against `main`. Monitor CI
+6. Push the task branch and open a pull request against the default branch. Monitor CI
    through completion. Check for review comments, including inline comments.
    Address review feedback and fix failures caused by the change. Verify each
    new revision locally, commit and push it, then repeat the CI and review checks.
@@ -48,13 +55,19 @@ conditions are met. Follow active tool approval requirements.
 
 ## Clean up
 
-8. Confirm that GitHub reports the pull request as merged. Delete the local
-   and remote task branches if they still exist and point to the verified head
-   of the merged pull request. Apply the cleanup exception in `AGENTS.md` if
-   it covers the deletion. Preserve all uncommitted work.
-   For remote deletion, use `git push --force-with-lease=refs/heads/<branch>:<verified-sha> <remote> :refs/heads/<branch>`
-   so Git rejects the deletion if the remote branch has moved.
-   After a rebase merge, Git can refuse local deletion because the commit IDs
-   changed. Use the verified head of the merged pull request to justify forced
-   local deletion. If cleanup would discard work, leave the branch in place
-   and report why.
+8. Check that GitHub reports the pull request as merged. Delete a task branch
+   only if it still points to the verified pull request head. Apply the cleanup
+   exception in `AGENTS.md` if it covers the deletion.
+   - Delete the remote task branch with
+     `git push --force-with-lease=refs/heads/<branch>:<verified-sha> origin :refs/heads/<branch>`.
+     The lease prevents deletion if the remote branch moved.
+   - In a linked worktree, check that its branch still points to the verified
+     head. Check for staged, unstaged, untracked, and ignored files that removal
+     would discard. If the worktree is clean, move to the main worktree and run
+     `git worktree remove <task-worktree-path>` without `--force`.
+   - For the main worktree flow, switch off the task branch when safe. Delete the
+     local task branch after checking its head again. If Git refuses deletion
+     because a rebase merge changed the commit IDs, use `git branch -D <branch>`.
+     Apply the same local branch cleanup after removing a linked worktree.
+     If cleanup would discard work, leave the worktree or branch in place and
+     report why.
