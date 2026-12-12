@@ -15,7 +15,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_9.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.6-hb03c661_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/codebook-lsp-0.3.41-h56cd548_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/codex-0.174.0-h19f7b01_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/codex-0.177.3-h19f7b01_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/eza-0.23.4-hb17b654_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fd-find-10.4.2-hdab8a38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/gh-2.93.0-hfc2019e_0.conda
@@ -167,7 +167,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/c-ares-1.34.9-h29ee22c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/codebook-lsp-0.4.1-h355a90b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/codex-0.174.0-h84b4292_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/codex-0.177.3-h84b4292_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/eza-0.23.5-h328a733_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/fd-find-10.5.2-h328a733_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/gh-2.106.1-h22914b5_0.conda
@@ -322,7 +322,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-hd037594_9.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/c-ares-1.34.6-hc919400_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/codebook-lsp-0.3.31-h2f8c113_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/codex-0.174.0-h98c762c_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/codex-0.177.3-h98c762c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/eza-0.23.4-h8d80559_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/fd-find-10.3.0-h0ca00b2_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/gh-2.88.1-h01237fd_0.conda
@@ -1014,24 +1014,23 @@ packages:
   purls: []
   size: 7062157
   timestamp: 1779860468587
-- conda: https://conda.anaconda.org/conda-forge/linux-64/codex-0.174.0-h19f7b01_0.conda
-  sha256: 9704cc2ab744d8c10f37c01e5524bc5d443113ce5618e8f1f39a9c5f22cd3448
-  md5: 82435e1711ce8f0ffc0f49f4a3a477c0
+- conda: https://conda.anaconda.org/conda-forge/linux-64/codex-0.177.3-h19f7b01_0.conda
+  sha256: 663d6e563654930b6e9bc0f1cfea4c6bfe71be1326c2f870deafde63fa5c3338
+  md5: 851d00e110efcebbc567c1613213d2cc
   depends:
   - ripgrep
-  - __glibc >=2.28,<3.0.a0
-  - libgcc >=15
   - libstdcxx >=15
-  - libcap >=2.78,<2.79.0a0
+  - libgcc >=15
+  - __glibc >=2.28,<3.0.a0
   - openssl >=3.6.5,<4.0a0
+  - libcap >=2.78,<2.79.0a0
   constrains:
   - __glibc >=2.17
   license: Apache-2.0
-  license_family: APACHE
   purls: []
   run_exports: {}
-  size: 142814962
-  timestamp: 1796383656823
+  size: 145914782
+  timestamp: 1797045730908
 - conda: https://conda.anaconda.org/conda-forge/linux-64/debugpy-1.8.21-py314h42812f9_0.conda
   sha256: c16696b23e1d75b6eea7d0c8b9c31c03d1987eeb61852f09b6d4042ca015acd3
   md5: a7eb8029c4fe320c0179085707017c2d
@@ -1965,24 +1964,23 @@ packages:
   run_exports: {}
   size: 7343088
   timestamp: 1795107192658
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/codex-0.174.0-h84b4292_0.conda
-  sha256: 1e39bf052b4631ed818f6a07712080e2f7acae68d328c4f629cf06b3853eb979
-  md5: e3598c5c7a6308f6809496b235677f43
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/codex-0.177.3-h84b4292_0.conda
+  sha256: 44909cfa2fe5f1b9cfc6b22408d694e4c62915a26fef9796d054eb8181c1d8e8
+  md5: 6afedb87b7278256756df576001ca108
   depends:
   - ripgrep
   - __glibc >=2.28,<3.0.a0
-  - libgcc >=15
   - libstdcxx >=15
-  - libcap >=2.78,<2.79.0a0
+  - libgcc >=15
   - openssl >=3.6.5,<4.0a0
+  - libcap >=2.78,<2.79.0a0
   constrains:
   - __glibc >=2.17
   license: Apache-2.0
-  license_family: APACHE
   purls: []
   run_exports: {}
-  size: 139634504
-  timestamp: 1796383677084
+  size: 142742621
+  timestamp: 1797045716039
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/debugpy-1.8.22-py315h9bb5623_1.conda
   sha256: d3babbea3324a1fa9bf8cb904652cfc3899414993b128dcb326054c874f38940
   md5: d37615228184c2200838aadf3822a339
@@ -6113,21 +6111,20 @@ packages:
   purls: []
   size: 6281161
   timestamp: 1772147323575
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/codex-0.174.0-h98c762c_0.conda
-  sha256: 29fe4718e9d5511a113fbada02fa21c24a5978686f0f47922577f57662fba0ea
-  md5: 2d32107b7f1823184b779892c7f65cae
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/codex-0.177.3-h98c762c_0.conda
+  sha256: efb1d2a82a58533fea563c0d954187049d167d835a1658d6892d36f14e025698
+  md5: dd2e032bd838032a418512265a753ef7
   depends:
   - ripgrep
-  - libcxx >=22
   - __osx >=14.2
+  - libcxx >=22
   constrains:
   - __osx >=11.0
   license: Apache-2.0
-  license_family: APACHE
   purls: []
   run_exports: {}
-  size: 130267594
-  timestamp: 1796383675711
+  size: 133101232
+  timestamp: 1797045745731
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/debugpy-1.8.17-py312h56d30c9_1.conda
   sha256: 3431eeb55a0cdebe5c474e37f6139fe5cc61e11198896ce1bb5f031d8e05d43f
   md5: 3f2f3b54819c308c3dc043539de044c2

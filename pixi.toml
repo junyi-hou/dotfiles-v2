@@ -30,10 +30,9 @@ gh = "*"
 git-delta = "*"
 fd-find = "*"
 ripgrep = "*"
-nodejs = "*"        # for acp
-go-sops = "*"       # for secret management
+go-sops = "*"     # for secret management
 tmux = "*"
-codex = "==0.174.0"
+codex = "*"
 
 # lsp
 harper = "*"
