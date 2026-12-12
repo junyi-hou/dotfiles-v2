@@ -51,4 +51,4 @@ install-starpls = "bash scripts/install-starpls.sh"
 
 [feature.global.pypi-dependencies]
 rassumfrassum = "*"
-omnigent = "==0.22.0"
+omnigent = "==0.23.0"
