@@ -33,6 +33,7 @@ ripgrep = "*"
 go-sops = "*"     # for secret management
 tmux = "*"
 codex = "*"
+# mermaid-cli = "*"
 
 # lsp
 harper = "*"
@@ -50,4 +51,4 @@ install-starpls = "bash scripts/install-starpls.sh"
 
 [feature.global.pypi-dependencies]
 rassumfrassum = "*"
-omnigent = "==0.25.0"
+omnigent = { version = "==0.25.0", extras = ["workspace-api"] }

@@ -201,7 +201,9 @@
    ("zo" . #'omnigent-conversation-open-block)
 
    (:maps omnigent-diff-mode-map :states (normal visual))
-   ("a" . #'omnigent-diff-add-comment)
+   ("C-c a" . #'omnigent-diff-add-comment)
+   ("C-c e" . #'omnigent-diff-edit-comment)
+   ("C-c d" . #'omnigent-diff-delete-comment)
    ("C-c C-c" . #'omnigent-diff-attach-comments)
 
    (:maps (visual normal motion))
