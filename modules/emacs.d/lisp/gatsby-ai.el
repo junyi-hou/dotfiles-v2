@@ -17,7 +17,7 @@
   (omnigent-session-default-agent "codex-native-ui")
   (omnigent-session-agent-overrides
    '(("polly" (harness_override . "codex"))
-     ("codex-native-ui" (model_override . "gpt-6.2-sol") (reasoning_effort . "low")
+     ("codex-native-ui" (model_override . "gpt-6.3-astra") (reasoning_effort . "low")
       (terminal_launch_args
        .
        ["--sandbox"
@@ -53,9 +53,8 @@
         (sops-retrieve-secret "rpi-server-ip" t))
        ((equal host-name "laptop")
         "127.0.0.1")
-       t
-       (user-error
-        "Unrecognized host name"))))
+       (t
+        (user-error "Unrecognized host name")))))
 
   :config
 
@@ -165,14 +164,12 @@
   ((:maps omnigent-session-mode-map :states motion)
    ("C" . #'omnigent-session-create-project)
    ("c" . #'omnigent-sessions-create)
-   ("a" . #'omnigent-session-archive-at-point)
-   ("d" . #'omnigent-session-delete-at-point)
-   ("M-RET" . #'omnigent-session-diff-at-point)
+   ("M-RET" . #'omnigent-session-action-at-point)
    ("RET" . #'omnigent-session-open-at-point)
    ("r" . #'omnigent-session-refresh)
    ("SPC r" . #'omnigent-session-refresh)
-   ("f" . #'omnigent-session-find-project)
-   ("m" . #'omnigent-session-move-session)
+   ("F" . #'omnigent-session-find-project)
+   ("f" . #'omnigent-session-search-archived)
    ("zc" . #'omnigent-session-toggle-tree)
    ("zo" . #'omnigent-session-toggle-tree)
    ("+" . #'omnigent-session-increase-session-limit)
@@ -196,16 +193,21 @@
 
    (:maps omnigent-conversation-mode-map :states (visual normal))
    ("SPC a s" . #'omnigent-conversation-quote-response)
-
    ("SPC g g" . #'gatsby>omnigent-magit-status-at-workspace-root)
    ("SPC o s" . #'gatsby>omnigent-open-eshell-at-workspace-root)
+   ("SPC o f" . #'omnigent-workspace-find-file)
 
    ("zc" . #'omnigent-conversation-close-block)
    ("zo" . #'omnigent-conversation-open-block)
 
+   (:maps omnigent-diff-mode-map :states (normal visual))
+   ("a" . #'omnigent-diff-add-comment)
+   ("C-c C-c" . #'omnigent-diff-attach-comments)
+
    (:maps (visual normal motion))
    ("SPC a C" . #'omnigent-start-server)
    ("SPC a c" . #'omnigent-connect)
+   ("SPC a r" . #'omnigent-refresh-all-connections)
    ("SPC a a" . #'omnigent-sessions-create-from-file)
    ("SPC a s" . #'omnigent-attach-file-to-session)))
 
