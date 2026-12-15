@@ -61,10 +61,6 @@ conditions are met. Follow active tool approval requirements.
    - Delete the remote task branch with
      `git push --force-with-lease=refs/heads/<branch>:<verified-sha> origin :refs/heads/<branch>`.
      The lease prevents deletion if the remote branch moved.
-   - In a linked worktree, check that its branch still points to the verified
-     head. Check for staged, unstaged, untracked, and ignored files that removal
-     would discard. If the worktree is clean, move to the main worktree and run
-     `git worktree remove <task-worktree-path>` without `--force`.
    - For the main worktree flow, switch off the task branch when safe. Delete the
      local task branch after checking its head again. If Git refuses deletion
      because a rebase merge changed the commit IDs, use `git branch -D <branch>`.
