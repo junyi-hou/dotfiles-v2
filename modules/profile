@@ -4,7 +4,7 @@ export OPENACP_CONFIG_PATH
 SOPS_AGE_KEY_FILE="$HOME/.config/age/key"
 export SOPS_AGE_KEY_FILE
 
-PATH="$HOME/dotfiles-v2/.pixi/envs/all/bin:$HOME/.local/bin:/bin:$PATH"
+PATH="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims:$HOME/.local/bin:/bin:$PATH"
 
 if [ -d "$HOME/dotfiles-v2/.tools/java" ]; then
     JAVA_HOME=$HOME/dotfiles-v2/.tools/java

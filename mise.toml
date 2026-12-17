@@ -1,0 +1,45 @@
+[settings]
+minimum_release_age = "4d"
+
+
+[tools]
+claude = { version = "latest", auto_update = true }
+codex = { version = "latest", auto_update = true }
+
+python = "3.12"
+node = "lts"  # runtime for the npm language servers
+uv = "latest"  # pipx backend; also locks python dependencies
+
+direnv = "latest"  # for envrc.el in projects that use direnv
+"github:str4d/rage" = "latest"
+eza = "0.23.5"  # the vfox plugin cannot lock "latest"
+gh = "latest"
+delta = "latest"
+fd = "latest"
+ripgrep = "latest"
+sops = "latest"  # for secret management
+tmux = "latest"
+
+# lsp
+ruff = "latest"
+ty = "latest"
+tinymist = "latest"
+shellcheck = "latest"
+taplo = "latest"
+"github:Automattic/harper" = "latest"
+"github:tekumara/typos-lsp" = "latest"
+"github:blopker/codebook" = "latest"
+"github:grafana/jsonnet-language-server" = "latest"
+"github:withered-magic/starpls" = "0.1.22"
+"npm:bash-language-server" = "latest"
+"npm:yaml-language-server" = "latest"
+
+"pipx:rassumfrassum" = "latest"
+"pipx:omnigent" = { version = "0.25.0", extras = "workspace-api" }
+
+
+# this file is also the global mise config
+[dotfiles]
+"~/.config/mise/config.toml" = { source = "mise.toml", mode = "symlink" }
+"~/.config/mise/mise.lock" = { source = "mise.lock", mode = "symlink" }
+"~/.config/mise/.mise" = { source = ".mise", mode = "symlink" }

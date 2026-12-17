@@ -71,6 +71,8 @@ interactively select a single test to run instead."
 
   :evil-bind ((:maps normal) ("SPC o p" . #'project-find-file) ("SPC r t" . #'gatsby>run-test)))
 
+;; TODO(mise-migration): add mise.el behind one dispatch layer: `.envrc' wins
+;; over `mise.toml', else global shims; mode-line shows [env:path] or [env:none]
 (use-package envrc
   :ensure (:host github :repo "purcell/envrc")
   :hook (elpaca-after-init . envrc-global-mode)
@@ -104,6 +106,8 @@ interactively select a single test to run instead."
   (with-eval-after-load 'vterm
     (advice-add #'vterm--set-directory :after #'gatsby>>envrc-update-after-cd))
 
+  ;; TODO(mise-migration): replace direnv_templates/ with mise templates (merge
+  ;; pixi and uv into one python template; keep the clojure kernel setup)
   (gatsby>defcommand gatsby>envrc-init-from-template (ask)
     "Initialize a direnv location in `default-directory'.
      If the prefix argument ASK is non-nil, prompt for the direnv location instead."

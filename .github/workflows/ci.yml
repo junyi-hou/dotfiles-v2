@@ -5,57 +5,11 @@ on:
     branches: [ main ]
   pull_request:
 
+env:
+  GITHUB_TOKEN: ${{ github.token }}  # avoid GitHub API rate limits in mise
+
 jobs:
-  setup:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-          - macos-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-
-      - name: Install direnv
-        run: |
-          if command -v apt-get &>/dev/null; then
-            sudo apt-get install -y direnv
-          else
-            brew install direnv
-          fi
-
-      - name: Cache environment
-        uses: actions/cache@v4
-        id: env-cache
-        with:
-          path: |
-            .pixi
-            .tools
-          key: dotfiles-env-${{ matrix.os }}-${{ hashFiles('pixi.toml', 'pixi.lock', '.envrc') }}
-          restore-keys: |
-            dotfiles-env-${{ matrix.os }}-
-
-      - name: Load environment variables
-        run: |
-          direnv allow .
-          direnv export gha > setup.env
-          # .envrc only activates 'dev'; also add 'all' for Node.js
-          echo "PATH=$PWD/.pixi/envs/all/bin:$PATH" >> setup.env
-          echo "$PWD/.pixi/envs/all/bin" > setup.path
-
-      - name: Save environment artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: setup-env-${{ matrix.os }}
-          path: |
-            setup.env
-            setup.path
-
   emacs-integration-test:
-    needs: setup
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -68,30 +22,25 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Restore environment
-        uses: actions/cache/restore@v4
+      - name: Cache mise tools
+        uses: actions/cache@v4
         with:
-          path: |
-            .pixi
-            .tools
-          key: dotfiles-env-${{ matrix.os }}-${{ hashFiles('pixi.toml', 'pixi.lock', '.envrc') }}
+          path: ~/.local/share/mise
+          key: mise-${{ matrix.os }}-${{ hashFiles('mise.toml', 'mise.lock', '.mise/**') }}
           restore-keys: |
-            dotfiles-env-${{ matrix.os }}-
+            mise-${{ matrix.os }}-
 
-      - name: Download environment artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: setup-env-${{ matrix.os }}
-          path: setup-env
-
-      - name: Load environment variables
+      - name: Set up tools
         run: |
-          cat setup-env/setup.env >> "$GITHUB_ENV"
-          cat setup-env/setup.path >> "$GITHUB_PATH"
+          ./setup.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
 
+      # TODO(mise-migration): replace with `mise dotfiles apply`
       - name: Run install script
         run: make install
 
+      # TODO(mise-migration): replace with a mise task
       - name: Build emacs
         run: make build
 
@@ -117,19 +66,24 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Cache mise tools
+        uses: actions/cache@v4
         with:
-          python-version: "3.12"
+          path: ~/.local/share/mise
+          key: mise-${{ matrix.os }}-${{ hashFiles('mise.toml', 'mise.lock', '.mise/**') }}
+          restore-keys: |
+            mise-${{ matrix.os }}-
 
-      - name: Install dependencies
-        run: pip install pytest
+      - name: Set up tools
+        run: |
+          ./setup.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
 
       - name: Run tests
         run: make test
 
   install-dotfiles-integration-test:
-    needs: setup
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -142,27 +96,21 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Restore environment
-        uses: actions/cache/restore@v4
+      - name: Cache mise tools
+        uses: actions/cache@v4
         with:
-          path: |
-            .pixi
-            .tools
-          key: dotfiles-env-${{ matrix.os }}-${{ hashFiles('pixi.toml', 'pixi.lock', '.envrc') }}
+          path: ~/.local/share/mise
+          key: mise-${{ matrix.os }}-${{ hashFiles('mise.toml', 'mise.lock', '.mise/**') }}
           restore-keys: |
-            dotfiles-env-${{ matrix.os }}-
+            mise-${{ matrix.os }}-
 
-      - name: Download environment artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: setup-env-${{ matrix.os }}
-          path: setup-env
-
-      - name: Load environment variables
+      - name: Set up tools
         run: |
-          cat setup-env/setup.env >> "$GITHUB_ENV"
-          cat setup-env/setup.path >> "$GITHUB_PATH"
+          ./setup.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
 
+      # TODO(mise-migration): replace with `mise dotfiles apply`
       - name: Run dotfiles install script
         run: make install
 
@@ -170,9 +118,9 @@ jobs:
         run: |
           test -L "$HOME/dotfiles-v2"
           test -L "$HOME/.gitconfig"
+          test -L "$HOME/.config/mise/config.toml"
 
   install-java-integration-test:
-    needs: setup
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -185,27 +133,21 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Restore environment
-        uses: actions/cache/restore@v4
+      - name: Cache mise tools
+        uses: actions/cache@v4
         with:
-          path: |
-            .pixi
-            .tools
-          key: dotfiles-env-${{ matrix.os }}-${{ hashFiles('pixi.toml', 'pixi.lock', '.envrc') }}
+          path: ~/.local/share/mise
+          key: mise-${{ matrix.os }}-${{ hashFiles('mise.toml', 'mise.lock', '.mise/**') }}
           restore-keys: |
-            dotfiles-env-${{ matrix.os }}-
+            mise-${{ matrix.os }}-
 
-      - name: Download environment artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: setup-env-${{ matrix.os }}
-          path: setup-env
-
-      - name: Load environment variables
+      - name: Set up tools
         run: |
-          cat setup-env/setup.env >> "$GITHUB_ENV"
-          cat setup-env/setup.path >> "$GITHUB_PATH"
+          ./setup.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
 
+      # TODO(mise-migration): replace with the mise java tool
       - name: Run Java install script
         run: make java
 
@@ -213,7 +155,6 @@ jobs:
         run: .tools/java/bin/java --version
 
   install-agent-integration-test:
-    needs: setup
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -226,26 +167,19 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Restore environment
-        uses: actions/cache/restore@v4
+      - name: Cache mise tools
+        uses: actions/cache@v4
         with:
-          path: |
-            .pixi
-            .tools
-          key: dotfiles-env-${{ matrix.os }}-${{ hashFiles('pixi.toml', 'pixi.lock', '.envrc') }}
+          path: ~/.local/share/mise
+          key: mise-${{ matrix.os }}-${{ hashFiles('mise.toml', 'mise.lock', '.mise/**') }}
           restore-keys: |
-            dotfiles-env-${{ matrix.os }}-
+            mise-${{ matrix.os }}-
 
-      - name: Download environment artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: setup-env-${{ matrix.os }}
-          path: setup-env
-
-      - name: Load environment variables
+      - name: Set up tools
         run: |
-          cat setup-env/setup.env >> "$GITHUB_ENV"
-          cat setup-env/setup.path >> "$GITHUB_PATH"
+          ./setup.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
 
       - name: Verify agent installation
         run: |

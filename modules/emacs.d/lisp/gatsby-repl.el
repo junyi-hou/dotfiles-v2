@@ -246,6 +246,8 @@
              "-L"
              (format "127.0.0.1:%d:127.0.0.1:%d" local-port remote-port)
              host
+             ;; TODO(mise-migration): use `direnv exec .' when `.envrc' exists,
+             ;; else `mise exec --' when mise is installed, else plain jupyter
              (format
               "cd %s && direnv exec . jupyter server --no-browser --port %d --IdentityProvider.token=''"
               (shell-quote-argument remote-dir) remote-port))))

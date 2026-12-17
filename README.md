@@ -14,11 +14,6 @@ Then install homebrew:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Finally, install dependencies for emacs packages
-```
-brew install direnv
-```
-
 ### Linux
 
 Linux is supported by building Emacs 31 from source. Run `make build` to install.
@@ -29,6 +24,7 @@ Clone this repo:
 ```
 git clone https://github.com/junyi-hou/dotfiles-v2 /path/to/repo
 cd /path/to/repo/dotfiles-v2
+./setup.sh    # installs mise and the tools in mise.toml
 make build    # this builds & installs emacs-mac
 make install  # places dotfiles to appropriate locations
 

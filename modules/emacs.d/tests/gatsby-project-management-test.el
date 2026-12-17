@@ -27,6 +27,7 @@
             (should-not result)))
       (delete-directory untracked t))))
 
+;; TODO(mise-migration): update these tests for the mise templates
 (defmacro gatsby>>with-envrc-fixture (template-files &rest body)
   "Run BODY with a fake dotfiles repo and template containing TEMPLATE-FILES.
 TEMPLATE-FILES is a list of relative paths to create under the template dir.
