@@ -16,6 +16,11 @@
   (markdown-mode . eglot-ensure)
   (markdown-mode . display-line-numbers-mode))
 
+;; TODO: after fixing mermid-cli in conda
+;; (use-package markdown-mermaid
+;;   :ensure (markdown-mermaid :type git :host github :repo "pasunboneleve/markdown-mermaid")
+;;   :evil-bind ((:maps markdown-mode-map) ("C-c m" . markdown-mermaid-preview)))
+
 (use-package typst-ts-mode
   :ensure (:host sourcehut :repo "meow_king/typst-ts-mode")
   :defer t
