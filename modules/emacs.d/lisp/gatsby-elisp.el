@@ -46,10 +46,7 @@
 
 (use-package elisp-autofmt
   :ensure (:host codeberg :repo "ideasman42/emacs-elisp-autofmt")
-  :hook (emacs-lisp-mode . elisp-autofmt-mode)
-  :custom
-  (elisp-autofmt-python-bin
-   (format "%s.pixi/envs/dev/bin/python" gatsby>dotfiles-repo-location)))
+  :hook (emacs-lisp-mode . elisp-autofmt-mode))
 
 (provide 'gatsby-elisp)
 ;;; gatsby-elisp.el ends here

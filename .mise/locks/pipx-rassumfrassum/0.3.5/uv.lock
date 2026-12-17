@@ -1,0 +1,26 @@
+version = 1
+revision = 5
+requires-python = ">=3.10"
+
+[options]
+exclude-newer = "2026-12-13T04:11:49.335742Z"
+
+[[package]]
+name = "mise-pypi-tool-environment"
+version = "0.0.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "rassumfrassum" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "rassumfrassum", specifier = "==0.3.5" }]
+
+[[package]]
+name = "rassumfrassum"
+version = "0.3.5"
+source = { registry = "https://pypi.org/simple/" }
+sdist = { url = "https://files.pythonhosted.org/packages/57/25/c27eecbac62ecee4401f95ee9d68005d79dd3a4716180200b9995ed1ed68/rassumfrassum-0.3.5.tar.gz", hash = "sha256:b68cc685f0cb4c1699815c558b67128da914b69e4e75bf94074ceb2965d1aced", size = 54357, upload-time = "2026-10-03T15:01:29.024Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/16/b9/bd197810102b14fce94908582abe3df7085f693bd6b963841a7be1d290cf/rassumfrassum-0.3.5-py3-none-any.whl", hash = "sha256:51a6096e5011ea8078db80a2f2eb48eef426f730605736f5430c23d9f774ced1", size = 52349, upload-time = "2026-10-03T15:01:27.429Z" },
+]

@@ -1,3 +1,4 @@
+# TODO(mise-migration): replace with tests for the mise templates
 import subprocess
 from pathlib import Path
 

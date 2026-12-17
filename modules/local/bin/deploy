@@ -36,7 +36,7 @@ def check_remote_deps(target: str, port: int):
             *SSH_OPTS,
             target,
             "command -v git || { echo 'git not found'; exit 1; }; "
-            "command -v direnv || { echo 'direnv not found'; exit 1; }; "
+            "command -v curl || { echo 'curl not found'; exit 1; }; "
             "ldconfig -p 2>/dev/null | grep -q libfuse || { echo 'libfuse not found'; exit 1; }",
         ]
     )
@@ -69,6 +69,8 @@ def remote_clone(target: str, port: int, use_local_copy: bool):
         )
 
 
+# TODO(mise-migration): replace the `make` calls below with mise commands, or
+# replace this script with `mise bootstrap remote`
 def remote_build(target: str, port: int):
     run(
         [
@@ -77,7 +79,7 @@ def remote_build(target: str, port: int):
             str(port),
             *SSH_OPTS,
             target,
-            f"cd {REMOTE_DOTFILES} && direnv allow && direnv exec {REMOTE_DOTFILES} make build",
+            f"cd {REMOTE_DOTFILES} && ./setup.sh && ~/.local/bin/mise exec -- make build",
         ]
     )
 
@@ -90,7 +92,7 @@ def remote_install(target: str, port: int):
             str(port),
             *SSH_OPTS,
             target,
-            f"cd {REMOTE_DOTFILES} && direnv allow && direnv exec {REMOTE_DOTFILES} make install",
+            f"cd {REMOTE_DOTFILES} && ./setup.sh && ~/.local/bin/mise exec -- make install",
         ]
     )
 
