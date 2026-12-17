@@ -2,6 +2,9 @@ host:
   host_id: a7b87768b7a84b13a7463ac5600c400e
   name: laptop
 providers:
+  claude:
+    cli: claude
+    kind: subscription
   codex:
     cli: codex
     default: true
