@@ -1,15 +1,16 @@
-.PHONY: install uninstall build java test test-emacs
+.PHONY: setup install uninstall build java test test-emacs
 
-# TODO(mise-migration): kept for the dotfiles cutover (`make uninstall`, then
-# `mise dotfiles apply`); decide whether to keep or remove it after the cutover
+# install mise, the tools, and the dotfiles
+setup:
+	@bash ./scripts/setup.sh
+	@PATH="$$HOME/.local/bin:$$PATH" mise exec -- $(MAKE) install
 
-# TODO(mise-migration): replace with [dotfiles] entries and [bootstrap.macos]
+# TODO(mise-migration): move macos-defaults.sh to [bootstrap.macos]
 install:
 	@python -m scripts.uninstall --quiet --state-file /tmp/dotfiles_state.json
 	@python -m scripts.install --state-file /tmp/dotfiles_state.json
 	@if [ "$$(uname -s)" = "Darwin" ]; then bash ./scripts/macos-defaults.sh; fi
 
-# TODO(mise-migration): replace with `mise dotfiles unapply`
 uninstall:
 	@python -m scripts.uninstall
 
