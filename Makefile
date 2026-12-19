@@ -5,11 +5,11 @@ setup:
 	@bash ./scripts/setup.sh
 	@PATH="$$HOME/.local/bin:$$PATH" mise exec -- $(MAKE) install
 
-# TODO(mise-migration): move macos-defaults.sh to [bootstrap.macos]
+# the macOS preferences are in [bootstrap.settings.macos] in mise.toml
 install:
 	@python -m scripts.uninstall --quiet --state-file /tmp/dotfiles_state.json
 	@python -m scripts.install --state-file /tmp/dotfiles_state.json
-	@if [ "$$(uname -s)" = "Darwin" ]; then bash ./scripts/macos-defaults.sh; fi
+	@if [ "$$(uname -s)" = "Darwin" ]; then mise bootstrap --only macos-defaults --yes; fi
 
 uninstall:
 	@python -m scripts.uninstall
