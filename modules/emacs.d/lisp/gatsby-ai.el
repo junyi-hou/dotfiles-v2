@@ -16,8 +16,7 @@
   (omnigent-completion-frontend 'corfu)
   (omnigent-session-default-agent "codex-native-ui")
   (omnigent-session-agent-overrides
-   '(("polly" (harness_override . "codex"))
-     ("codex-native-ui" (model_override . "gpt-6.3-astra") (reasoning_effort . "low")
+   '(("codex-native-ui" (model_override . "gpt-6.3-astra") (reasoning_effort . "low")
       (terminal_launch_args
        .
        ["--sandbox"
