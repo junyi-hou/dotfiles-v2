@@ -275,7 +275,7 @@ url_api = "https://api.github.com/repos/tekumara/typos-lsp/releases/assets/86982
 [[tools."github:withered-magic/starpls"]]
 version = "0.1.22"
 backend = "github:withered-magic/starpls"
-specifiers = ["0.1.22"]
+specifiers = ["latest"]
 
 [tools."github:withered-magic/starpls"."platforms.linux-arm64"]
 checksum = "sha256:8a1c249c1ad2ae42e253eb02fcb4952faf8dbb01188266e580af2080b8cdc98b"
@@ -291,7 +291,6 @@ url_api = "https://api.github.com/repos/withered-magic/starpls/releases/assets/2
 
 [tools."github:withered-magic/starpls"."platforms.macos-arm64"]
 checksum = "sha256:15320c409f55f50ac052221a29eed269a3278ed67de7c5b2462f58bfae07a3fa"
-checksum_source = "mise-versions"
 url = "https://github.com/withered-magic/starpls/releases/download/v0.1.22/starpls-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/withered-magic/starpls/releases/assets/287786814"
 
@@ -318,11 +317,17 @@ aube = { path = ".mise/locks/npm-bash-language-server/5.8.1", digest = "sha256:7
 backend = "npm:bash-language-server"
 specifiers = ["latest"]
 
+[tools."npm:bash-language-server".provenance]
+repository = "github.com/bash-lsp/bash-language-server"
+
 [[tools."npm:yaml-language-server"]]
 version = "2.0.0"
 aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:003c783b0c57922caacc12989ba1816524b2e37750ccde295461facc42e8646a" }
 backend = "npm:yaml-language-server"
 specifiers = ["latest"]
+
+[tools."npm:yaml-language-server".provenance]
+repository = "github.com/redhat-developer/yaml-language-server"
 
 [[tools."pipx:omnigent"]]
 version = "0.25.0"

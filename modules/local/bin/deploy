@@ -79,7 +79,7 @@ def remote_build(target: str, port: int):
             str(port),
             *SSH_OPTS,
             target,
-            f"cd {REMOTE_DOTFILES} && ./setup.sh && ~/.local/bin/mise exec -- make build",
+            f"cd {REMOTE_DOTFILES} && ./scripts/setup.sh && ~/.local/bin/mise exec -- make build",
         ]
     )
 
@@ -92,7 +92,7 @@ def remote_install(target: str, port: int):
             str(port),
             *SSH_OPTS,
             target,
-            f"cd {REMOTE_DOTFILES} && ./setup.sh && ~/.local/bin/mise exec -- make install",
+            f"cd {REMOTE_DOTFILES} && make setup",
         ]
     )
 

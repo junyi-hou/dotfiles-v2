@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Set up this machine: install mise, the tools in mise.toml, and link
-# mise.toml as the global mise config.
+# Install mise and the tools in mise.toml. `make install` links mise.toml as
+# the global mise config.
 set -euo pipefail
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 export PATH="$HOME/.local/bin:$PATH"
 command -v mise >/dev/null || curl -fsSL https://mise.run | sh
@@ -16,7 +16,6 @@ done
 
 mise trust --quiet mise.toml
 mise install --locked
-mise dotfiles apply --yes
 
 # TODO(mise-migration): move to [bootstrap.packages]
 if [[ "$(uname)" == "Darwin" ]] && command -v brew >/dev/null && [ "${CI:-}" != "true" ]; then
