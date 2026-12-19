@@ -35,3 +35,83 @@ taplo = "latest"
 
 "pipx:rassumfrassum" = "latest"
 "pipx:omnigent" = { version = "0.25.0", extras = "workspace-api" }
+
+# macOS preferences; `make install` applies them with `mise bootstrap`
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+"show-recents" = false
+
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+Clicking = 1
+DragLock = 0
+Dragging = 0
+FirstClickThreshold = 1
+SecondClickThreshold = 1
+ActuateDetents = 1
+ForceSuppressed = 0
+TrackpadRightClick = 1
+TrackpadCornerSecondaryClick = 0
+TrackpadHorizScroll = 1
+TrackpadMomentumScroll = 1
+TrackpadScroll = 1
+TrackpadPinch = 1
+TrackpadRotate = 1
+TrackpadHandResting = 1
+TrackpadThreeFingerDrag = 0
+TrackpadThreeFingerTapGesture = 2
+TrackpadThreeFingerHorizSwipeGesture = 0
+TrackpadThreeFingerVertSwipeGesture = 0
+TrackpadFourFingerHorizSwipeGesture = 0
+TrackpadFourFingerVertSwipeGesture = 0
+TrackpadFourFingerPinchGesture = 0
+TrackpadFiveFingerPinchGesture = 0
+TrackpadTwoFingerDoubleTapGesture = 1
+TrackpadTwoFingerFromRightEdgeSwipeGesture = 3
+USBMouseStopsTrackpad = 0
+
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+Clicking = 1
+DragLock = 0
+Dragging = 0
+TrackpadRightClick = 1
+TrackpadCornerSecondaryClick = 0
+TrackpadHorizScroll = 1
+TrackpadMomentumScroll = 1
+TrackpadScroll = 1
+TrackpadPinch = 1
+TrackpadRotate = 1
+TrackpadHandResting = 1
+TrackpadThreeFingerDrag = 0
+TrackpadThreeFingerTapGesture = 2
+TrackpadThreeFingerHorizSwipeGesture = 0
+TrackpadThreeFingerVertSwipeGesture = 0
+TrackpadFourFingerHorizSwipeGesture = 0
+TrackpadFourFingerVertSwipeGesture = 0
+TrackpadFourFingerPinchGesture = 0
+TrackpadFiveFingerPinchGesture = 0
+TrackpadTwoFingerDoubleTapGesture = 1
+TrackpadTwoFingerFromRightEdgeSwipeGesture = 3
+USBMouseStopsTrackpad = 0
+
+[bootstrap.settings.macos.defaults."NSGlobalDomain"]
+AppleEnableSwipeNavigateWithScrolls = false
+AppleMiniaturizeOnDoubleClick = false
+"com.apple.trackpad.forceClick" = false
+
+# Screenshots: hotkey 30 (save a selected area as a file) is shift+option+4.
+# Modifier masks: shift=131072, option=524288, command=1048576.
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["30"]
+value = { enabled = true, value = { parameters = [52, 21, 655360], type = "standard" } }
+
+# mise does not restart apps after it writes preferences
+[bootstrap.hooks]
+post-defaults = '''
+[ "$(uname)" = Darwin ] || exit 0
+killall Dock >/dev/null 2>&1 || true
+killall "System Settings" >/dev/null 2>&1 || true
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+killall cfprefsd >/dev/null 2>&1 || true
+killall SystemUIServer >/dev/null 2>&1 || true
+'''
