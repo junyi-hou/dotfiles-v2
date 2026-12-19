@@ -98,13 +98,28 @@ AppleEnableSwipeNavigateWithScrolls = false
 AppleMiniaturizeOnDoubleClick = false
 "com.apple.trackpad.forceClick" = false
 
-# Screenshots: hotkey 30 (save a selected area as a file) is shift+option+4.
+# Screenshots use shift+option; aerospace uses cmd+shift+N.
 # Modifier masks: shift=131072, option=524288, command=1048576.
+# hotkey 28: save the screen as a file
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["28"]
+value = { enabled = true, value = { parameters = [51, 20, 655360], type = "standard" } }
+
+# hotkey 30: save a selected area as a file
 [[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.symbolichotkeys"
 key = "AppleSymbolicHotKeys"
 path = ["30"]
 value = { enabled = true, value = { parameters = [52, 21, 655360], type = "standard" } }
+
+# hotkey 184: screenshot options
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["184"]
+value = { enabled = true, value = { parameters = [53, 23, 655360], type = "standard" } }
 
 # mise does not restart apps after it writes preferences
 [bootstrap.hooks]
