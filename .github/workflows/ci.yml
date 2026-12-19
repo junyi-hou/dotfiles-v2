@@ -145,12 +145,10 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
 
-      # TODO(mise-migration): replace with the mise java tool
-      - name: Run Java install script
-        run: make java
-
       - name: Verify Java installation
-        run: .tools/java/bin/java --version
+        run: |
+          java --version
+          test -x "$(mise where java)/bin/java"
 
   install-agent-integration-test:
     runs-on: ${{ matrix.os }}

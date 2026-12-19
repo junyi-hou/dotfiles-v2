@@ -6,9 +6,8 @@ export SOPS_AGE_KEY_FILE
 
 PATH="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims:$HOME/.local/bin:/bin:$PATH"
 
-if [ -d "$HOME/dotfiles-v2/.tools/java" ]; then
-    JAVA_HOME=$HOME/dotfiles-v2/.tools/java
-    PATH="$JAVA_HOME/bin:$PATH"
+# java is a mise tool; the shims do not set JAVA_HOME
+if JAVA_HOME="$(mise where java 2>/dev/null)"; then
     export JAVA_HOME
 fi
 

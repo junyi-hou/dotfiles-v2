@@ -26,8 +26,6 @@ git clone https://github.com/junyi-hou/dotfiles-v2 /path/to/repo
 cd /path/to/repo/dotfiles-v2
 make setup    # installs mise, the tools in mise.toml, and the dotfiles
 make build    # this builds & installs emacs-mac
-
-make java    # install java (for clojure/scala development)
 ```
 
 ## Remote Development
