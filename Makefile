@@ -1,4 +1,4 @@
-.PHONY: setup install uninstall build java test test-emacs
+.PHONY: setup install uninstall build test test-emacs
 
 # install mise, the tools, and the dotfiles
 setup:
@@ -27,8 +27,4 @@ build:
 		Linux)  bash ./scripts/install-emacs-linux.sh ;; \
 		*) echo "Unsupported OS: $$(uname -s)"; exit 1 ;; \
 	esac
-
-# TODO(mise-migration): replace with the mise java tool
-java:
-	@python -m scripts.install_java
 

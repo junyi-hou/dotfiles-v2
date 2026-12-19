@@ -294,6 +294,23 @@ checksum = "sha256:15320c409f55f50ac052221a29eed269a3278ed67de7c5b2462f58bfae07a
 url = "https://github.com/withered-magic/starpls/releases/download/v0.1.22/starpls-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/withered-magic/starpls/releases/assets/287786814"
 
+[[tools.java]]
+version = "oracle-graalvm-21.0.12.1.1"
+backend = "core:java"
+specifiers = ["oracle-graalvm-21"]
+
+[tools.java."platforms.linux-arm64"]
+checksum = "sha256:cd3d9fd18324c0be9797a7bbd05692ecc50c7c503a596c5a4f2db0af40deaa96"
+url = "https://gds.oracle.com/download/graal/21/archive/graalvm-jdk-21.0.12.1.1_linux-aarch64_bin.tar.gz"
+
+[tools.java."platforms.linux-x64"]
+checksum = "sha256:291954a81562deebe1415c28957507e0c6657bf6b69d35f05749c7a66b94e131"
+url = "https://gds.oracle.com/download/graal/21/archive/graalvm-jdk-21.0.12.1.1_linux-x64_bin.tar.gz"
+
+[tools.java."platforms.macos-arm64"]
+checksum = "sha256:f5d9faf8a71e153b29ff41ac7f2f8afb362f70b28b956147b8f1b40ddac2f89d"
+url = "https://gds.oracle.com/download/graal/21/archive/graalvm-jdk-21.0.12.1.1_macos-aarch64_bin.tar.gz"
+
 [[tools.node]]
 version = "26.15.0"
 backend = "core:node"
