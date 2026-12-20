@@ -24,7 +24,10 @@
         "--ask-for-approval"
         "on-request"
         "-c"
-        "approvals_reviewer=\"auto_review\""]))))
+        "approvals_reviewer=\"auto_review\""]))
+     ("claude-native-ui"
+      (model_override . "claude-opus-5-5")
+      (terminal_launch_args . ["--permission-mode" "auto"]))))
   (omnigent-side-chat-display-action
    '(display-buffer-in-side-window (side . right) (window-width . 0.2)))
 
