@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import cast
 from dataclasses import dataclass, field
 
-from ._lib import logger, git_root, move, get_backup_path, get_target_path, remove_file
+from ._lib import MERGE_FILES, logger, git_root, move, get_backup_path, get_target_path, remove_file
 
 
 AVAILABLE_MODULES: list[str] = [m.name for m in (git_root(__file__) / "modules").iterdir()]
@@ -37,6 +37,8 @@ def uninstall(module: str | Path, *, dry_run: bool = True, state: dict[str, floa
         raise ValueError(f"{module} is neither file nor directory.")
 
     relative_path = module.relative_to(module_root)
+    if relative_path in MERGE_FILES:
+        return
     install_path = get_target_path(relative_path)
     # A parent of the destination may itself link to the source directory.
     # In that case removing the destination would delete the repository entry.

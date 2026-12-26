@@ -1,4 +1,5 @@
 import sys
+import tomllib
 import logging
 import shutil
 from pathlib import Path
@@ -14,6 +15,8 @@ logger.addHandler(handler)
 
 
 HOME: Path = Path.home()
+with (Path(__file__).resolve().parents[1] / "merge-files.toml").open("rb") as manifest:
+    MERGE_FILES = {Path(path) for path in tomllib.load(manifest)["files"]}
 
 
 def git_root(path: str) -> Path:

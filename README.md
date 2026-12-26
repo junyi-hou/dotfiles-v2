@@ -28,6 +28,47 @@ make setup    # installs mise, the tools in mise.toml, and the dotfiles
 make build    # this builds & installs emacs-mac
 ```
 
+`make setup` initializes the Ponytail submodule. Claude Code and Codex
+share its skill through symlinks. `make install` installs the three Ponytail
+hooks for both clients. It appends missing hook groups and preserves local
+hooks. Other arrays retain replacement semantics.
+
+Omnigent 0.25.0 trusts all merged Codex hooks when it starts a headless
+session. Review your local hooks before starting a session. Standalone
+Codex uses separate hook approvals.
+
+Both clients use `GH_TOKEN` for GitHub MCP. When Emacs starts the local
+Omnigent host, it reads `env/GITHUB_PAT_KEY` from `env.json.enc` through
+SOPS and forwards it as `GH_TOKEN`. Restart the host after rotating the token.
+
+Remote hosts supply their own `GH_TOKEN`. Include `GH_TOKEN` in
+`OMNIGENT_RUNNER_ENV_PASSTHROUGH` when starting the host.
+
+### Merge configuration files
+
+[merge-files.toml](merge-files.toml) lists JSON and TOML paths relative to
+`modules/`. For these paths, `make install` writes
+regular files. Repository values take precedence. Other keys stay intact.
+
+`make install` saves the previous values in a private `.backup` file next
+to each target. It stops if another backup already uses that path.
+`make uninstall` restores previous values or removes added keys.
+It preserves values you changed after installation.
+Run `make uninstall` before removing a file from the list.
+
+To convert an installed symlink immediately, run
+`dotfiles-merge-add ~/.config/example/settings.json`. You can also pass
+multiple paths under `modules/`. Close the application first.
+
+The command copies the current contents to a regular file at the installed
+path, records the last commit as the merge baseline, and adds the path to
+`merge-files.toml`. It restores the repository file and its index entry to
+`HEAD`. This treats all uncommitted changes as local edits, including yours.
+It stops if the index contains a separate version or a backup already exists.
+
+No extra install step is needed. The next `make install` reapplies managed
+values and keeps application-only keys.
+
 ## Remote Development
 
 Remote machines are set up via the `deploy` script, which clones the dotfiles repo:

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import cast
 from dataclasses import dataclass, field
 
-from ._lib import logger, git_root, symlink, move, get_target_path, get_backup_path
+from ._lib import MERGE_FILES, logger, git_root, symlink, move, get_target_path, get_backup_path
 
 
 AVAILABLE_MODULES: list[str] = [
@@ -61,6 +61,8 @@ def install(module: str | Path, *, dry_run: bool = True, state: dict[str, float]
         raise ValueError(f"{module} is neither file nor directory.")
 
     relative_path = module.relative_to(module_root)
+    if relative_path in MERGE_FILES:
+        return
     install_path = get_target_path(relative_path)
     backup_path = get_backup_path(install_path)
     install_folder = should_install_folder(module)

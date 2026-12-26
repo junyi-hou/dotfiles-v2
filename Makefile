@@ -9,13 +9,15 @@ setup:
 install:
 	@python -m scripts.uninstall --quiet --state-file /tmp/dotfiles_state.json
 	@python -m scripts.install --state-file /tmp/dotfiles_state.json
+	@uv run --no-project --with tomlkit python -m scripts.merge
 	@if [ "$$(uname -s)" = "Darwin" ]; then mise bootstrap --only macos-defaults --yes; fi
 
 uninstall:
+	@uv run --no-project --with tomlkit python -m scripts.unmerge
 	@python -m scripts.uninstall
 
 test:
-	@uvx pytest ./test
+	@uvx --with tomlkit pytest ./test
 
 test-emacs:
 	@bash ./modules/emacs.d/run-tests.sh

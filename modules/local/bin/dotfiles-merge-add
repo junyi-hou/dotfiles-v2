@@ -1,0 +1,106 @@
+#!/usr/bin/env -S uv run --no-project --with tomlkit python
+"""Switch installed JSON or TOML symlinks to merge mode.
+
+Examples
+  dotfiles-merge-add ~/.config/example/settings.json
+  dotfiles-merge-add modules/config/example/settings.json modules/example.toml
+
+Keep local edits in the installed file. Restore the repository file and
+its index entry to HEAD. Refuse conflicting staged and unstaged edits.
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import tomlkit
+
+ROOT = Path(__file__).resolve().parents[3]
+MODULES = ROOT / "modules"
+MANIFEST = ROOT / "merge-files.toml"
+
+
+sys.path.insert(0, str(ROOT))
+from scripts._lib import get_backup_path, get_target_path
+from scripts.merge import snapshot, write
+
+
+def prepare(source):
+    target = get_target_path(source.relative_to(MODULES))
+    backup = get_backup_path(target)
+    if not target.is_symlink() or target.resolve() != source:
+        raise ValueError(f"expected an installed symlink to {source} at {target}")
+    if backup.exists() or backup.is_symlink():
+        raise ValueError(f"backup already exists: {backup}")
+
+    path = source.relative_to(ROOT)
+    try:
+        base = subprocess.check_output(["git", "show", f"HEAD:{path}"], cwd=ROOT)
+        staged = subprocess.check_output(["git", "show", f":{path}"], cwd=ROOT)
+    except subprocess.CalledProcessError:
+        raise ValueError(f"expected a committed file with an index entry: {path}") from None
+    live = source.read_bytes()
+    if staged not in (base, live):
+        raise ValueError(f"separate staged changes would be lost: {path}")
+    codec = tomlkit if source.suffix == ".toml" else json
+    for data in (base, live):
+        if not isinstance(codec.loads(data.decode()), dict):
+            raise ValueError(f"expected a configuration object: {path}")
+    return target, base, live, staged != base
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "files", nargs="+", type=Path, metavar="FILE",
+        help="a file under modules/ or an installed symlink to one",
+    )
+    args = parser.parse_args()
+    document = tomlkit.loads(MANIFEST.read_text())
+    entries = document["files"]
+    additions = {}
+
+    registered = {get_target_path(Path(entry)) for entry in entries}
+    for path in args.files:
+        if path.expanduser().absolute() in registered:
+            continue
+        source = path.expanduser().resolve()
+        if not source.is_relative_to(MODULES) or not source.is_file():
+            parser.error(f"expected a file under {MODULES} or a link to one: {path}")
+        if source.suffix not in {".json", ".toml"}:
+            parser.error(f"only JSON and TOML are supported: {path}")
+        entry = str(source.relative_to(MODULES))
+        if entry not in entries and entry not in additions:
+            try:
+                additions[entry] = prepare(source)
+            except ValueError as error:
+                parser.error(str(error))
+
+    for entry, (target, base, live, staged) in additions.items():
+        source = MODULES / entry
+        if source.read_bytes() != live or not target.is_symlink() or target.resolve() != source:
+            parser.error(f"file changed during conversion: {source}")
+        write(target, live.decode())
+        # Record HEAD as the last installed version without applying it over local edits.
+        snapshot(get_backup_path(target), False, base.decode(), "{}" if source.suffix == ".json" else "")
+        if live != base or staged:
+            command = ["git", "restore", "--source=HEAD", "--worktree"]
+            if staged:
+                command.append("--staged")
+            subprocess.run([*command, "--", source.relative_to(ROOT)], cwd=ROOT, check=True)
+        entries.extend([entry])
+        MANIFEST.write_text(tomlkit.dumps(document))
+        print(f"Switched {target} to merge mode")
+
+
+if __name__ == "__main__":
+    main()
+
+
+# Local Variables:
+# mode: python-ts
+# End:
