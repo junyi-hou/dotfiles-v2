@@ -6,9 +6,6 @@
 (require 'gatsby--utility)
 (require 'elpaca)
 
-;; include "emacs" in title so kitty's focus_or_aerospace kitten can detect it
-(setq frame-title-format "emacs: %b")
-
 ;; theme
 (use-package doom-themes
   :ensure (:host github :repo "doomemacs/themes")
@@ -321,12 +318,6 @@ current candidate"
   :unless (display-graphic-p)
   :ensure (:host github :repo "spudlyo/clipetty")
   :hook (elpaca-after-init . global-clipetty-mode))
-
-(use-package kitty-graphics
-  :ensure (:host github :repo "cashmeredev/kitty-graphics.el")
-  :unless (display-graphic-p)
-  :hook (elpaca-after-init . kitty-graphics-setup))
-
 
 (provide 'gatsby-ui)
 ;;; gatsby-ui.el ends here

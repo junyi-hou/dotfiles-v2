@@ -383,9 +383,5 @@
    (:maps gatsby>jupyter-managed-mode-map :states (insert normal))
    ("M-RET" . #'gatsby>jupyter-insert-cell-separator)))
 
-(gatsby>use-internal-package jupyter-kitty-graphics
-  :after kitty-graphics
-  :config (jupyter-kitty-graphics-mode))
-
 (provide 'gatsby-repl)
 ;;; gatsby-repl.el ends here

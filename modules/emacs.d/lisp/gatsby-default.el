@@ -119,33 +119,13 @@ Otherwise call `newline' as default."
         (apply fn dir args)
       (error
        (unless (minibuffer-window-active-p (selected-window))
-         (let ((dir-str (symbol-name dir)))
-           (cond
-            ;; Local (GUI or terminal with aerospace in PATH): call directly.
-            ((executable-find "aerospace")
-             (start-process
-              "aerospace" nil "sh"
-              "-c"
-              (format
-               "aerospace focus --boundaries all-monitors-outer-frame %s && aerospace move-mouse window-lazy-center"
-               dir-str)))
-            ;; SSH terminal: aerospace not on remote machine, tell kitty via DCS.
-            ;; Kitty (local) receives and executes; other terminals ignore unknown DCS.
-            ((getenv "SSH_CLIENT")
-             (let*
-                 ((kitty-cmd
-                   `(("cmd" . "launch")
-                     ("version" . [0 14 2]) ("no_response" . t)
-                     ("payload" .
-                      (("type" . "background")
-                       ("args" .
-                        ["sh" "-c"
-                         ,(format
-                           "/opt/homebrew/bin/aerospace focus --boundaries all-monitors-outer-frame %s; /opt/homebrew/bin/aerospace move-mouse window-lazy-center"
-                           dir-str)])))))
-                  (raw-string
-                   (concat "\033P@kitty-cmd" (json-encode kitty-cmd) "\033\\")))
-               (send-string-to-terminal raw-string)))))))))
+         (when (executable-find "aerospace")
+           (start-process
+            "aerospace" nil "sh"
+            "-c"
+            (format
+             "aerospace focus --boundaries all-monitors-outer-frame %s && aerospace move-mouse window-lazy-center"
+             (symbol-name dir))))))))
 
   (advice-add 'windmove-do-window-select :around #'gatsby>>windmove-aerospace-fallback)
 

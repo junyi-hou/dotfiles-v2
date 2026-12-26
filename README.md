@@ -74,7 +74,7 @@ Decrypts into a scratch buffer. `C-c C-c` re-encrypts and saves; `C-c C-k` cance
 
 ## Unified Window Movement
 
-`Ctrl+hjkl` navigates in any direction regardless of context — across Emacs panes, Kitty splits, or native macOS windows — using a layered dispatch system.
+Use `Ctrl+hjkl` to move between Emacs panes and macOS windows.
 
 ### Key Bindings
 
@@ -83,34 +83,10 @@ Decrypts into a scratch buffer. `C-c C-c` re-encrypts and saves; `C-c C-k` cance
 | `Control+h/j/k/l` | Focus window/pane left/down/up/right |
 | `Cmd+Shift+h/j/k/l` | Move (reposition) the current window |
 
-### Layer Stack
+### Window navigation
 
-**Karabiner** (`modules/config/karabiner/karabiner.json`) remaps `Ctrl+hjkl` → `Alt+hjkl` for all apps *except* Emacs and Kitty, which handle `Ctrl+hjkl` directly.
+Karabiner maps `Ctrl+hjkl` to `Alt+hjkl` in all apps except Emacs.
+AeroSpace moves focus to the adjacent window and centers the pointer.
 
-**Aerospace** (`modules/config/aerospace/aerospace.toml`) binds `Alt+hjkl` to `focus left/down/up/right` followed by `move-mouse window-lazy-center`. It is the final recipient for all non-Emacs, non-Kitty apps.
-
-**Kitty** (`modules/config/kitty/kitty.conf`) intercepts `Ctrl+hjkl` using native `--when-focus-on` title matching (no Python kitten):
-- If the focused pane title contains "emacs" → sends the raw control byte to Emacs.
-- Otherwise → calls `aerospace focus --boundaries all-monitors-outer-frame <dir>` then `aerospace move-mouse window-lazy-center`.
-
-**Emacs** (`modules/emacs.d/lisp/gatsby-default.el`) binds `Ctrl+hjkl` to `windmove-*`. An advice on `windmove-do-window-select` provides fallback when no adjacent Emacs pane exists:
-- Local (GUI or terminal with aerospace in PATH) → calls `aerospace focus --boundaries all-monitors-outer-frame <dir>` then `move-mouse window-lazy-center` via `call-process`.
-- SSH terminal (detected via `KITTY_WINDOW_ID`) → sends a Kitty `launch` DCS escape sequence, which triggers Aerospace on the local machine.
-
-### Flow by Context
-
-**Native app focused (e.g. browser):**
-Karabiner → remaps `Ctrl+hjkl` to `Alt+hjkl` → Aerospace focuses the adjacent window.
-
-**Kitty focused, no Emacs pane:**
-Karabiner passes through → Kitty kitten → `aerospace focus <dir>`.
-
-**Emacs pane inside Kitty:**
-Karabiner passes through → Kitty `--when-focus-on` detects "emacs" in title → sends raw byte → Emacs `windmove-*` → if no adjacent pane, Emacs calls aerospace directly (local) or sends Kitty `launch` DCS (SSH) → Aerospace.
-
-**GUI Emacs:**
-Emacs `windmove-*` → if no adjacent pane, Emacs calls `aerospace focus <dir>` directly.
-
-### Why the Frame Title Matters
-
-Emacs sets `frame-title-format` to `"emacs: %b"` so the Kitty kitten can reliably detect when the active pane is running Emacs and route accordingly.
+In Emacs, `windmove` selects the adjacent pane. If there is no adjacent
+pane, Emacs calls `aerospace` when it is available in `PATH`.
