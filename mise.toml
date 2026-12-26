@@ -37,6 +37,10 @@ taplo = "latest"
 "pipx:rassumfrassum" = "latest"
 "pipx:omnigent" = { version = "0.25.0", extras = "workspace-api" }
 
+[bootstrap.packages]
+"brew-cask:nikitabobko/tap/aerospace" = "latest"
+"brew-cask:hazeover" = "latest"
+
 # macOS preferences; `make install` applies them with `mise bootstrap`
 [bootstrap.settings.macos.defaults."com.apple.dock"]
 "show-recents" = false

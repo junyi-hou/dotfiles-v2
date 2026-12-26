@@ -17,9 +17,6 @@ done
 mise trust --quiet mise.toml
 mise install --locked
 
-# TODO(mise-migration): move to [bootstrap.packages]
-if [[ "$(uname)" == "Darwin" ]] && command -v brew >/dev/null && [ "${CI:-}" != "true" ]; then
-    command -v kitty >/dev/null || brew install kitty
-    command -v aerospace >/dev/null || brew install --cask nikitabobko/tap/aerospace
-    [ -d "/Applications/HazeOver.app" ] || brew install --cask hazeover
+if [[ "$(uname)" == "Darwin" ]] && [ "${CI:-}" != "true" ]; then
+    mise bootstrap packages apply --yes
 fi
