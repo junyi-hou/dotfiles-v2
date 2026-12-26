@@ -60,6 +60,18 @@
 
   :config
 
+  (defun gatsby>>omnigent-with-github-token (launch &rest args)
+    "Forward the GitHub token only to the Omnigent host and its runners."
+    (let ((process-environment (copy-sequence process-environment)))
+      (when-let* ((token (sops-retrieve-secret "env/GITHUB_PAT_KEY" t)))
+        (setenv "GH_TOKEN" token)
+        (let* ((key "OMNIGENT_RUNNER_ENV_PASSTHROUGH")
+               (names (split-string (or (getenv key) "") "," t)))
+          (setenv key (string-join (cons "GH_TOKEN" (delete "GH_TOKEN" names)) ","))))
+      (apply launch args)))
+
+  (advice-add 'omnigent--launch-host :around #'gatsby>>omnigent-with-github-token)
+
   (gatsby>defcommand gatsby>omnigent-open-eshell-at-workspace-root ()
     (let ((default-directory (omnigent-workspace-default-directory)))
       (when (and (file-remote-p default-directory)

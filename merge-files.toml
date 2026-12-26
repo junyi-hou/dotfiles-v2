@@ -1,10 +1,13 @@
 # List JSON and TOML files relative to modules/, one path per entry.
-# Use this list for files that applications edit. make install and make merge
-# write regular files and apply only the keys defined in the repository.
-# Add paths with dotfiles-merge-add or edit this list, then run make merge.
-# Run make unmerge before removing a path so it can restore previous values.
+# Use this list for files that applications edit. make install
+# writes regular files and apply only the keys defined in the repository.
+# Run dotfiles-merge-add to convert installed symlinks and keep local edits.
+# For new files, edit this list and run make install.
+# Run make uninstall before removing a path so it can restore previous values.
 
 files = [
     "claude.json",
+    "claude/settings.json",
+    "codex/hooks.json",
     "codex/config.toml",
 ]

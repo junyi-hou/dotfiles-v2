@@ -14,6 +14,8 @@ conversation to ensure awareness of communication requirements.
 
 ## Simplicity First
 
+- Always use the `ponytail` skill for every coding task, including design,
+  implementation, debugging, refactoring, testing, and code review.
 - No features beyond what was asked.
 - No abstractions for single-use code.
 - No "flexibility" or "configurability" that wasn't requested.
