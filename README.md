@@ -28,7 +28,8 @@ make setup    # installs mise, the tools in mise.toml, and the dotfiles
 make build    # this builds & installs emacs-mac
 ```
 
-`make setup` initializes the Ponytail submodule. Claude Code and Codex
+`make setup` initializes missing submodules and updates existing ones to
+their pinned commits. Claude Code and Codex
 share its skill through symlinks. `make install` installs the three Ponytail
 hooks for both clients. It appends missing hook groups and preserves local
 hooks. Other arrays retain replacement semantics.
