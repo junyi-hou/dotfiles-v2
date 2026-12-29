@@ -205,6 +205,9 @@
    ("SPC u" . #'omnigent-generate-session-title)
    ("SPC q" . #'kill-buffer-and-window)
 
+   (">" . #'omnigent-conversation-next-prompt)
+   ("<" . #'omnigent-conversation-previous-prompt)
+
    (:maps omnigent-conversation-mode-map :states (visual normal))
    ("SPC a s" . #'omnigent-conversation-quote-response)
    ("SPC g g" . #'gatsby>omnigent-magit-status-at-workspace-root)

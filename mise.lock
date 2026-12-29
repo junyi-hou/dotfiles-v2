@@ -347,10 +347,10 @@ specifiers = ["latest"]
 repository = "github.com/redhat-developer/yaml-language-server"
 
 [[tools."pipx:omnigent"]]
-version = "0.25.0"
+version = "0.27.0"
 backend = "pipx:omnigent"
-specifiers = ["0.25.0"]
-uv = { path = ".mise/locks/pipx-omnigent/0.25.0~68ead4bb", digest = "sha256:6b98cca9d02731f42a07ac5a72f0560bb6b94093d6a02de766de39fdc8542a59" }
+specifiers = ["0.27.0"]
+uv = { path = ".mise/locks/pipx-omnigent/0.27.0~68ead4bb", digest = "sha256:cbb5e3414a05ba3916c0f01ba1512988c1c7a0f7f2c1e428ea409aeea174def1" }
 
 [tools."pipx:omnigent".options]
 extras = "workspace-api"
