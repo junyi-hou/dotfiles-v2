@@ -55,7 +55,10 @@ this exception.
 - Do not publish packages or container images.
 - Do not change remote secrets, flags, or infrastructure.
 - Do not send mail, chat, or webhook posts.
-- Ask before any action that leaves this machine or changes shared state.
+- Read-only external access (web fetch and search, `git fetch`, `gh pr view`,
+  API GET requests) does not need confirmation. Do not put private data in
+  these requests.
+- Ask before any other action that leaves this machine or changes shared state.
 - Follow an explicit user instruction to do a specific action above. Confirm the exact
   action first, then do only that action.
 
