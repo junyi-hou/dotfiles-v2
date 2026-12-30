@@ -10,6 +10,14 @@ Use this skill when the user requests the full development loop. Apply any
 If the exception covers PR creation or merge, run the command when its workflow
 conditions are met. Follow active tool approval requirements.
 
+## Track progress
+
+Before step 1, record the workflow steps in a progress tracker. Update the
+status of each step when you start it and when you complete it.
+- In Omnigent, use tasks: write the plan with `sys_journal_write_plan` and
+  update each step with `sys_journal_write_status`.
+- In a native agent, use its plan or todo tool.
+
 ## Branch and test
 
 1. Check the worktree and staging area for existing changes. Use
@@ -61,12 +69,15 @@ conditions are met. Follow active tool approval requirements.
    - Delete the remote task branch with
      `git push --force-with-lease=refs/heads/<branch>:<verified-sha> origin :refs/heads/<branch>`.
      The lease prevents deletion if the remote branch moved.
-   - For the main worktree flow, switch off the task branch when safe. Delete the
-     local task branch after checking its head again. If Git refuses deletion
-     because a rebase merge changed the commit IDs, use `git branch -D <branch>`.
-     Apply the same local branch cleanup after removing a linked worktree.
-     If cleanup would discard work, leave the worktree or branch in place and
-     report why.
+   - Always delete the local task branch. Keep the worktree. Check the branch
+     head again before deletion.
+     - In the main worktree flow, switch to `<default-branch>` first.
+     - In a linked worktree, detach HEAD with
+       `git switch --detach origin/<default-branch>` first.
+     - If Git refuses deletion because a rebase merge changed the commit IDs,
+       use `git branch -D <branch>`.
+     - If the switch would discard uncommitted work, leave the branch in place
+       and report why.
 9. After GitHub reports the pull request as merged, fetch `origin` again from
    the main worktree. Switch to `<default-branch>` if the switch preserves the
    user's work. Run `git merge --ff-only origin/<default-branch>` to update the
