@@ -16,10 +16,57 @@
   (markdown-mode . eglot-ensure)
   (markdown-mode . display-line-numbers-mode))
 
-;; TODO: after fixing mermid-cli in conda
-;; (use-package markdown-mermaid
-;;   :ensure (markdown-mermaid :type git :host github :repo "pasunboneleve/markdown-mermaid")
-;;   :evil-bind ((:maps markdown-mode-map) ("C-c m" . markdown-mermaid-preview)))
+(use-package markdown-mermaid
+  :ensure (markdown-mermaid :type git :host github :repo "pasunboneleve/markdown-mermaid")
+  :custom (markdown-mermaid-mmdc-path (executable-find "mmdr"))
+  :evil-bind ((:maps markdown-mode-map) ("C-c m" . #'markdown-mermaid-preview))
+  :config
+  ;; mmdr has no `-b', needs `-e png', and stretches the image to `--width'
+  (advice-add 'markdown-mermaid--compile :override #'gatsby>>mermaid-compile))
+
+(defun gatsby>>mermaid-compile (mermaid-code)
+  "Render MERMAID-CODE to a PNG with mmdr in the current theme colors.
+Return (OUTPUT-PATH TEMP-FILES), or nil when mmdr fails."
+  (let* ((colors (markdown-mermaid--get-theme-colors))
+         (fg (alist-get 'fg colors))
+         (bg (alist-get 'bg colors))
+         (secondary (alist-get 'secondary colors))
+         (input (make-temp-file "mermaid-block-" nil ".mmd" mermaid-code))
+         (output (make-temp-file "mermaid-block-" nil ".png"))
+         (config
+          (make-temp-file "mermaid-config-"
+                          nil ".json"
+                          (json-encode
+                           `((theme . "base")
+                             (themeVariables
+                              .
+                              ((background . ,bg)
+                               (primaryColor . ,bg)
+                               (primaryTextColor . ,fg)
+                               (primaryBorderColor . ,secondary)
+                               (lineColor . ,(alist-get 'lines colors))
+                               (secondaryColor . ,bg)
+                               (tertiaryColor . ,bg)
+                               (actorBkg . ,bg)
+                               (actorBorder . ,secondary)
+                               (actorTextColor . ,fg)))))))
+         (files (list input output config)))
+    (if (zerop
+         (call-process markdown-mermaid-mmdc-path
+                       nil
+                       "*mermaid-error*"
+                       nil
+                       "-i"
+                       input
+                       "-o"
+                       output
+                       "-e"
+                       "png"
+                       "-c"
+                       config))
+        (list output files)
+      (mapc #'delete-file files)
+      nil)))
 
 (use-package typst-ts-mode
   :ensure (:host sourcehut :repo "meow_king/typst-ts-mode")

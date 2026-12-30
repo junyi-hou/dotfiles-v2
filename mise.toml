@@ -19,6 +19,7 @@ ripgrep = "latest"
 sops = "latest"                # for secret management
 tmux = "latest"
 java = "oracle-graalvm-21"     # for clojure and scala
+"github:1jehuang/mermaid-rs-renderer" = "0.3.1"  # mmdr, for markdown-mermaid
 
 # lsp
 ruff = "latest"
