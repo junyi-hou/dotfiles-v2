@@ -201,7 +201,6 @@
    ("SPC m" . #'omnigent-conversation-set-model)
    ("SPC t" . #'omnigent-conversation-set-effort)
    ("SPC p" . #'omnigent-conversation-set-permission)
-   ("SPC A" . #'omnigent-conversation-archive)
    ("SPC u" . #'omnigent-generate-session-title)
    ("SPC q" . #'kill-buffer-and-window)
 
@@ -213,6 +212,7 @@
    ("SPC g g" . #'gatsby>omnigent-magit-status-at-workspace-root)
    ("SPC o s" . #'gatsby>omnigent-open-eshell-at-workspace-root)
    ("SPC o f" . #'omnigent-workspace-find-file)
+   ("SPC SPC" . #'omnigent-session-action-at-point)
 
    ("zc" . #'omnigent-conversation-close-block)
    ("zo" . #'omnigent-conversation-open-block)
