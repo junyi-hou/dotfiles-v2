@@ -306,10 +306,9 @@ source into etc in build dir."
    :repo "dakra/ghostel"
    :build (:after elpaca-build-link gatsby>>ghostel-install-other-files)
    :files (:defaults (:exclude "etc" "src")))
-  :hook
-  (ghostel-mode . gatsby>>ghostel-enable-line-mode)
-  (ghostel-mode . corfu-mode)
+  :hook (ghostel-mode . corfu-mode)
   :custom
+  (ghostel-initial-input-mode 'line)
   (ghostel-module-auto-install 'download)
   (ghostel-shell-integration t)
   (ghostel-tramp-shell-integration '(bash))
@@ -320,14 +319,6 @@ source into etc in build dir."
    '("^\\*ghostel\\*"
      .
      (display-buffer-in-side-window (side . bottom) (window-height . 0.3) (slot . 0))))
-
-  (defun gatsby>>ghostel-enable-line-mode (&rest _)
-    "Enable line-mode after a short period of time (so terminal is ready)."
-    (run-at-time
-     0.1 nil
-     (lambda ()
-       (let ((inhibit-message t))
-         (ghostel-line-mode)))))
 
   (gatsby>defcommand gatsby>ghostel-open-or-switch (home)
     "Open a new ghostel terminal.
@@ -361,6 +352,23 @@ If there is a ghostel buffer in the same PWD, switch to that window."
    (:maps ghostel-line-mode-map :states insert)
    ("<up>" . #'ghostel--send-event)
    ("<down>" . #'ghostel--send-event)))
+
+(use-package evil-ghostel
+  :ensure (:host github :repo "dakra/ghostel" :files ("extensions/evil-ghostel/*.el"))
+  :after (ghostel evil)
+  :hook (ghostel-mode . evil-ghostel-mode)
+  :config
+  ;; ponytail: upstream bug, the hook compares against a nil cursor row
+  ;; before the first redraw. Drop this advice once evil-ghostel guards it.
+  (advice-add
+   #'evil-ghostel--insert-state-entry
+   :before-while (lambda (&rest _) ghostel--cursor-pos))
+  :evil-bind
+  ((:maps evil-ghostel-mode-map :states (normal visual operator motion))
+   ("<remap> <evil-first-non-blank-of-visual-line>" . #'evil-ghostel-first-non-blank)
+   ("<remap> <evil-end-of-visual-line>" . #'evil-ghostel-end-of-line)
+   (:maps evil-ghostel-mode-map :states normal)
+   ("<remap> <evil-next-visual-line>" . #'evil-ghostel-next-line)))
 
 (provide 'gatsby-terminal)
 ;;; gatsby-terminal.el ends here
