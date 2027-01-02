@@ -348,11 +348,7 @@ interactively select a single test to run instead."
   ((:maps diff-mode-map :states (motion normal))
    (">" . #'diff-hunk-next)
    ("<" . #'diff-hunk-prev)
-   ("a" . #'diff-apply-hunk)
-   ("s" . #'diff-split-hunk)
-   ("A" . #'diff-apply-buffer)
-   ("q" . #'kill-buffer-and-window)
-   ("y" . #'agent-shell-diff-accept-all)))
+   ("q" . #'kill-buffer-and-window)))
 
 (gatsby>use-internal-package side-by-side-diff
   :hook (ssdf-mode . (lambda () (gatsby>>put-mode-to-evil-state 'ssdf-mode 'motion)))

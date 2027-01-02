@@ -42,7 +42,16 @@
 
   :hook
   (omnigent-session-mode
-   . (lambda () (gatsby>>put-mode-to-evil-state 'omnigent-session-mode 'motion)))
+   .
+   (lambda ()
+     (gatsby>>put-mode-to-evil-state
+      '(omnigent-session-mode
+        omnigent-memory-mode
+        omnigent-memory-detail-mode
+        omnigent-automations-mode
+        omnigent-workflow-list-mode
+        omnigent-workflow-detail-mode)
+      'motion)))
 
   :init
   (defun gatsby>>omnigent-password ()
@@ -218,10 +227,30 @@
    ("zo" . #'omnigent-conversation-open-block)
 
    (:maps omnigent-diff-mode-map :states (normal visual))
-   ("C-c a" . #'omnigent-diff-add-comment)
-   ("C-c e" . #'omnigent-diff-edit-comment)
-   ("C-c d" . #'omnigent-diff-delete-comment)
+   ("SPC a s" . #'omnigent-diff-add-comment)
+   ("SPC a k" . #'omnigent-diff-delete-comment)
+   ("SPC a e" . #'omnigent-diff-edit-comment)
    ("C-c C-c" . #'omnigent-diff-attach-comments)
+
+   (:maps omnigent-workflow-list-mode-map)
+   ("M-RET" . #'omnigent-workflow-menu)
+   ([remap evil-ret] . #'omnigent-workflow-view)
+
+   (:maps omnigent-workflow-detail-mode-map)
+   ("M-RET" . #'omnigent-workflow-section-menu)
+   ([remap evil-ret] . #'omnigent-workflow-edit)
+   (">" . #'outline-next-visible-heading)
+   ("<" . #'outline-previous-visible-heading)
+   ("zo" . #'omnigent-workflow-toggle)
+   ("zc" . #'omnigent-workflow-toggle)
+   ("r" . #'omnigent-workflow-refresh)
+
+   (:maps omnigent-memory-list-mode-map)
+   ("M-RET" . #'omnigent-memory-menu)
+   ([remap evil-ret] . #'omnigent-memory-view)
+
+   (:maps omnigent-automation-list-mode-map)
+   ("M-RET" . #'omnigent-automation-menu)
 
    (:maps (visual normal motion))
    ("SPC a C" . #'omnigent-start-server)
